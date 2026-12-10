@@ -202,6 +202,7 @@ export const en = {
     byTopic: "By topic",
     topicScore: "{correct} of {total} right",
     everyQuestion: "Every question",
+    questionN: "Question {n}",
     yourAnswer: "Your answer",
     correctAnswer: "Correct answer",
     notAnswered: "Not answered",

@@ -197,6 +197,7 @@ export const bn: Dictionary = {
     byTopic: "টপিক অনুযায়ী",
     topicScore: "{total}টির মধ্যে {correct}টি সঠিক",
     everyQuestion: "সব প্রশ্ন",
+    questionN: "প্রশ্ন {n}",
     yourAnswer: "তোমার উত্তর",
     correctAnswer: "সঠিক উত্তর",
     notAnswered: "উত্তর দেওয়া হয়নি",

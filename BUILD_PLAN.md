@@ -67,7 +67,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
   minute; every answer saved at once to local storage with a small "Saved"
   note; reload returns to the same place; a confirm dialog before submit;
   auto-submit at time up. Large tap targets. Math rendered with KaTeX.
-- [ ] **08 · Result** `/student/exams/[examId]/result`: first the weakest
+- [x] **08 · Result** `/student/exams/[examId]/result`: first the weakest
   topic with a "Practise this topic" button, then score, rank, correct,
   wrong, skipped and time taken, then a topic breakdown, then every
   question with the student's answer, the correct answer and the
@@ -191,3 +191,6 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 07: On the exam screen the tab bar is hidden and a Previous / Next bar takes its place. On the last question Next becomes Submit, the only primary button; Submit is also in the All questions grid. A confirm dialog comes first. At zero the answers are submitted without asking.
 - 07: Submitting calls a Server Action (lib/actions/exam.ts) that marks the paper through lib/api.ts and goes to the result page. Opening the exam also calls startExam(), so teachers can count students who have started.
 - 07: Option letters follow the question's language (ক খ গ ঘ for Bangla papers, A B C D for English ones). The paper stays in the batch's medium even when the interface is in English, and lang=bn/en is set on the question for screen readers.
+- 08: The result's weakest topic is the one with the lowest share of right answers in that exam; if two tie, the one with more questions wins. If every answer is right, a short "well done" line takes the place of the Practise button.
+- 08: Your own score tile on the result page is yellow (bg-you). In the question review the right option has a teal tick and a wrong pick an ink cross: no red or green.
+- 08: The result page clears the answers saved on the device (exam:<userId>:<examId>), so the device copy lives only until the server has the attempt. Tested: manual submit and auto-submit at time-up both land on the result.

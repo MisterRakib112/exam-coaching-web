@@ -51,15 +51,28 @@ export function OptionList({
                 reveal && "cursor-default",
               )}
             >
-              <input
-                type="radio"
-                name={name}
-                value={option.id}
-                checked={selected}
-                disabled={Boolean(reveal)}
-                onChange={() => onChange?.(option.id)}
-                className="sr-only"
-              />
+              {/* Interactive only when the parent passes onChange (exam, practice).
+                  Server-rendered reviews get a read-only, disabled copy. */}
+              {onChange ? (
+                <input
+                  type="radio"
+                  name={name}
+                  value={option.id}
+                  checked={selected}
+                  disabled={Boolean(reveal)}
+                  onChange={() => onChange(option.id)}
+                  className="sr-only"
+                />
+              ) : (
+                <input
+                  type="radio"
+                  name={name}
+                  value={option.id}
+                  defaultChecked={selected}
+                  disabled
+                  className="sr-only"
+                />
+              )}
               <span
                 aria-hidden
                 className={cx(
