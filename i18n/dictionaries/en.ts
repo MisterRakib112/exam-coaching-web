@@ -650,6 +650,23 @@ export const en = {
       chapters: "Each chapter needs a topic and a start like 12:30 within the video.",
     },
   },
+  adminHome: {
+    title: "Overview",
+    participation: "Exam participation",
+    participationNote: "Share of students who took each finished exam, per batch.",
+    participationValue: "{pct} took part",
+    examsStudents: "{exams} finished exams · {students} students",
+    noFinished: "No finished exams yet",
+    averages: "Average marks over time",
+    averagesNote: "Batch average percentage in each finished exam, oldest on the left.",
+    pointLabel: "{exam}, {date}: {pct} average",
+    atRisk: "Students at risk",
+    atRiskNote: "Missed two exams in a row, or marks falling across their last three exams.",
+    missedTwo: "Missed two exams in a row",
+    falling: "Marks falling: {values}",
+    noneAtRisk: "No student is at risk right now",
+    noneAtRiskMessage: "Students who miss two exams in a row or whose marks fall three times show here.",
+  },
 };
 
 type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };

@@ -140,7 +140,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 
 ## Part D: admin
 
-- [ ] **27 · Admin overview** `/admin`: exam participation per batch,
+- [x] **27 · Admin overview** `/admin`: exam participation per batch,
   average marks over time (simple SVG chart), and students at risk (missed
   two exams in a row, or marks falling across three exams).
 - [ ] **28 · People** `/admin/people`: students and teachers with search;
@@ -235,3 +235,5 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 25: Announcements are written once, in the language the teacher types, and shown as written (like questions). Sending one notifies every student in that batch; students read it in their notifications. Teachers can only post to their own batches. Past messages cover all of the teacher's batches, from any teacher.
 - 26: Class schedule has two forms in tabs (Live class, Recording), so only one primary button shows at a time. Join and video links must start with http(s). Chapter start times are typed as mm:ss (or h:mm:ss), must fall within the video, and are sorted by time when saved.
 - 26: New live classes and recordings show at once on the students' Classes page for that batch. Recording titles are stored once, in the language the teacher typed, like announcements.
+- 27: Admin overview: participation = exam seats taken / (finished exams × students) per batch. Average marks are one small SVG chart per batch (never two batches on one axis), with teal points (yellow is only for "you") and a table of the same numbers. At risk = missed two finished exams in a row, or strictly falling percentages across the last three exams taken.
+- 27: Admin data lives in lib/data/admin.ts. It already has the functions for tasks 28–30 (people, batches, syllabus); their pages are not built yet.

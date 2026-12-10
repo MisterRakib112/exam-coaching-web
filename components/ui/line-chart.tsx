@@ -19,8 +19,8 @@ const H = 200;
 const PAD = { top: 16, right: 20, bottom: 30, left: 34 };
 
 /**
- * One-series line chart, 0–100%, in plain SVG. Teal 2px line; your points
- * are yellow (yellow = you) with an ink ring. Hover or focus a point for
+ * One-series line chart, 0–100%, in plain SVG. Teal 2px line; points are
+ * yellow when they are the viewer's own marks (yellow = you), teal otherwise. Hover or focus a point for
  * its tooltip. The page must also show the same data as a list or table.
  */
 export function LineChart({
@@ -28,8 +28,11 @@ export function LineChart({
   ticks,
   title,
   description,
+  pointTone = "you",
 }: {
   points: ChartPoint[];
+  /** "you" = yellow points (the student's own marks); "primary" = teal (a batch, for staff). */
+  pointTone?: "you" | "primary";
   /** y gridlines, e.g. [{ value: 0, label: "০%" }, …] */
   ticks: { value: number; label: string }[];
   title: string;
@@ -99,7 +102,7 @@ export function LineChart({
               cx={x(i)}
               cy={y(p.value)}
               r={shown === i ? 6.5 : 5}
-              fill="var(--color-you)"
+              fill={pointTone === "you" ? "var(--color-you)" : "var(--color-primary)"}
               stroke="var(--color-ink)"
               strokeWidth={1.5}
             />
