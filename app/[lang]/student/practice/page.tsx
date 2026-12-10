@@ -97,7 +97,7 @@ async function PracticeHome({ lang, t }: { lang: Locale; t: Dictionary }) {
               <span className="block font-semibold">{t.mistakes.title}</span>
               <span className="text-sm">{t.practice.mistakesHint}</span>
             </span>
-            <span className="shrink-0 text-sm tabular-nums">{fill(t.mistakes.count, { n: n(mistakes.length) })}</span>
+            <span className="shrink-0 text-sm tabular-nums">{fill(mistakes.length === 1 ? t.mistakes.countOne : t.mistakes.count, { n: n(mistakes.length) })}</span>
           </RuledRow>
           <RuledRow href={`${base}/review`}>
             <RotateCcw aria-hidden className="size-6 shrink-0 text-primary" />

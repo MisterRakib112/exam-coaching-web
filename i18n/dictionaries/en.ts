@@ -87,6 +87,7 @@ export const en = {
     tryAgain: "Try again",
     seeSummary: "See summary",
     backToPractice: "Back to practice",
+    backToMistakes: "Back to mistake book",
     goHome: "Go to home",
   },
   exam: {
@@ -263,6 +264,7 @@ export const en = {
     empty: "No mistakes to fix",
     emptyMessage: "Questions you answer wrong in exams or practice show here until you get them right.",
     count: "{n} questions",
+    countOne: "{n} question",
     subjectEmpty: "No mistakes left in this subject",
     subjectEmptyMessage: "You fixed them all. Pick another subject from the mistake book.",
   },

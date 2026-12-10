@@ -82,6 +82,7 @@ export const bn: Dictionary = {
     tryAgain: "আবার চেষ্টা করো",
     seeSummary: "সারাংশ দেখো",
     backToPractice: "অনুশীলনে ফিরে যাও",
+    backToMistakes: "ভুলের খাতায় ফিরে যাও",
     goHome: "হোমে যাও",
   },
   exam: {
@@ -258,6 +259,7 @@ export const bn: Dictionary = {
     empty: "ঠিক করার মতো কোনো ভুল নেই",
     emptyMessage: "পরীক্ষা বা অনুশীলনে যেসব প্রশ্ন ভুল হবে, ঠিক না করা পর্যন্ত এখানে থাকবে।",
     count: "{n}টি প্রশ্ন",
+    countOne: "{n}টি প্রশ্ন",
     subjectEmpty: "এই বিষয়ে আর কোনো ভুল নেই",
     subjectEmptyMessage: "সব ঠিক করে ফেলেছ। ভুলের খাতা থেকে অন্য বিষয় বেছে নাও।",
   },

@@ -80,7 +80,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
   subject, chapter and topic pickers. `/student/practice/[topicId]`:
   untimed questions with instant right or wrong feedback and the
   explanation after each answer, and a summary at the end.
-- [ ] **11 · Mistake book** `/student/practice/mistakes`: every question the
+- [x] **11 · Mistake book** `/student/practice/mistakes`: every question the
   student got wrong, grouped by subject, with "Try again".
 - [ ] **12 · Daily review and streak** `/student/review`: 5 to 10 questions
   from earlier topics, picked with growing gaps (for example 1, 3, 7 and 14
@@ -200,3 +200,5 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 10: In practice, tapping an option answers at once (no separate Check button), as the plan asks for instant feedback. The right answer and explanation reach the browser only after answering, from a Server Action (lib/actions/practice.ts).
 - 10: A weak topic is one under 60% right, counting both exams and practice. A practice set is up to 10 questions in the batch's medium: never-answered ones first, then ones answered wrong.
 - 10: PracticeRunner (components/practice) is shared by topic practice, the mistake book and the daily review. Its summary offers Practise again (same questions) and a way back.
+- 11: The mistake book holds every question whose most recent answer (in an exam or in practice) was wrong or skipped. Answering it right removes it. Each mistake opens (native <details>) to show the wrong pick, the right answer and the explanation.
+- 11: Try again is per subject, at /student/practice/mistakes/[subjectId]. It uses the same practice runner, and its one button goes back to the mistake book.
