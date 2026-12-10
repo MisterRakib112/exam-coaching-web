@@ -76,7 +76,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
   then the student's own row (yellow `bg-you`) with two above and two
   below. The friend's row is green (`bg-friend`). Roll numbers and marks use
   tabular numbers.
-- [ ] **10 · Practice** `/student/practice`: weak topics first, then
+- [x] **10 · Practice** `/student/practice`: weak topics first, then
   subject, chapter and topic pickers. `/student/practice/[topicId]`:
   untimed questions with instant right or wrong feedback and the
   explanation after each answer, and a summary at the end.
@@ -197,3 +197,6 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 09: Added 18 generated SSC students (u-s15 to u-s32) with seeded answer sheets (a fixed skill per student, about 8% absent), so merit lists have 30 rows and the gap shows. The batch now has 30 students.
 - 09: Merit list rows: top 10, then a "more students between" row, then you with two above and two below. If you are near the top, it is one unbroken list. Tied scores share a rank and are listed by roll number.
 - 09: A student who hides their name shows to other students as "Name hidden" with no roll number. Teachers still see every name. The setting is added in tasks 15 and 16.
+- 10: In practice, tapping an option answers at once (no separate Check button), as the plan asks for instant feedback. The right answer and explanation reach the browser only after answering, from a Server Action (lib/actions/practice.ts).
+- 10: A weak topic is one under 60% right, counting both exams and practice. A practice set is up to 10 questions in the batch's medium: never-answered ones first, then ones answered wrong.
+- 10: PracticeRunner (components/practice) is shared by topic practice, the mistake book and the daily review. Its summary offers Practise again (same questions) and a way back.

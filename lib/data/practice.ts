@@ -1,8 +1,8 @@
 import "server-only";
 
-import type { PracticeAnswer, PracticeMode, Question, Streak, Topic, TopicStat } from "@/types";
-import { topicStatsFor } from "./exams";
-import { addDays, batchIdOf, copy, dayKey, daysBetween, db, newId, nowIso, questionById, todayKey } from "./shared";
+import type { ExamQuestion, PracticeAnswer, PracticeMode, Question, Streak, Subject, Topic, TopicStat } from "@/types";
+import { toExamQuestion, topicStatsFor } from "./exams";
+import { addDays, batchIdOf, copy, dayKey, daysBetween, db, newId, nowIso, questionById, todayKey, topicPathOf } from "./shared";
 
 /** Every answer a student has given: submitted exams plus practice and review. */
 function allAnswersOf(userId: string) {
@@ -48,6 +48,74 @@ export async function getTopicQuestions(
 ): Promise<Question[]> {
   const language = options.language ?? (options.userId ? mediumOf(options.userId) : undefined);
   return copy(db.questions.filter((q) => q.topicId === topicId && (!language || q.language === language)));
+}
+
+/**
+ * Up to `limit` practice questions for a topic in the student's medium,
+ * without answers: never-answered ones first, then ones they got wrong.
+ */
+export async function getPracticeSet(topicId: string, userId: string, limit = 10): Promise<ExamQuestion[]> {
+  const medium = mediumOf(userId);
+  const history = allAnswersOf(userId);
+  const seen = new Set(history.map((a) => a.questionId));
+  const wrong = new Set(history.filter((a) => !a.isCorrect).map((a) => a.questionId));
+  const rank = (q: Question) => (!seen.has(q.id) ? 0 : wrong.has(q.id) ? 1 : 2);
+  return db.questions
+    .filter((q) => q.topicId === topicId && q.language === medium)
+    .sort((a, b) => rank(a) - rank(b))
+    .slice(0, limit)
+    .map(toExamQuestion);
+}
+
+export interface Mistake {
+  question: Question;
+  /** The wrong option picked most recently, or null if skipped in an exam. */
+  selectedOptionId: string | null;
+  answeredAt: string;
+  subject: Subject;
+}
+
+/**
+ * The mistake book: every question whose most recent answer (exam or
+ * practice) was wrong or skipped. It leaves the book once answered right.
+ */
+export async function getMistakes(userId: string): Promise<Mistake[]> {
+  const latest = new Map<string, { selectedOptionId: string | null; isCorrect: boolean; at: string }>();
+  const attemptIds = new Set(db.attempts.filter((a) => a.userId === userId && a.submittedAt).map((a) => a.id));
+  const entries = [
+    ...db.answers
+      .filter((a) => attemptIds.has(a.attemptId))
+      .map((a) => ({
+        questionId: a.questionId,
+        selectedOptionId: a.selectedOptionId,
+        isCorrect: a.isCorrect,
+        at: db.attempts.find((t) => t.id === a.attemptId)!.submittedAt!,
+      })),
+    ...db.practiceAnswers
+      .filter((p) => p.userId === userId)
+      .map((p) => ({ questionId: p.questionId, selectedOptionId: p.selectedOptionId, isCorrect: p.isCorrect, at: p.answeredAt })),
+  ].sort((a, b) => a.at.localeCompare(b.at));
+  for (const e of entries) latest.set(e.questionId, e);
+
+  return [...latest.entries()]
+    .filter(([, e]) => !e.isCorrect)
+    .map(([questionId, e]) => {
+      const question = questionById(questionId)!;
+      return {
+        question: copy(question),
+        selectedOptionId: e.selectedOptionId,
+        answeredAt: e.at,
+        subject: copy(topicPathOf(question.topicId)!.subject),
+      };
+    })
+    .sort((a, b) => b.answeredAt.localeCompare(a.answeredAt));
+}
+
+/** The mistakes of one subject as a practice set (no answers). */
+export async function getMistakeSet(userId: string, subjectId: string): Promise<ExamQuestion[]> {
+  return (await getMistakes(userId))
+    .filter((m) => m.subject.id === subjectId)
+    .map((m) => toExamQuestion(m.question));
 }
 
 /** Save one practice/review answer and return what the screen needs to give feedback. */

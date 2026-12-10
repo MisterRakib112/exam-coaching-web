@@ -64,6 +64,20 @@ export async function getStudentExam(examId: string, userId: string): Promise<St
 
 // ---------------------------------------------------------------- questions
 
+/** A question without its answer and explanation, safe to send to the browser before answering. */
+export function toExamQuestion(q: Question): ExamQuestion {
+  return {
+    id: q.id,
+    language: q.language,
+    ...(q.pairId ? { pairId: q.pairId } : {}),
+    topicId: q.topicId,
+    stem: q.stem,
+    options: copy(q.options),
+    difficulty: q.difficulty,
+    marks: q.marks,
+  };
+}
+
 /**
  * For result/review screens only: the exam's own questions with answers
  * and explanations, in exam order. These are exactly the questions the
@@ -82,16 +96,7 @@ export async function getResultQuestions(examId: string): Promise<Question[]> {
  */
 export async function getExamQuestions(examId: string, userId?: string): Promise<ExamQuestion[]> {
   const exam = db.exams.find((e) => e.id === examId);
-  const questions = (await getResultQuestions(examId)).map((q) => ({
-    id: q.id,
-    language: q.language,
-    ...(q.pairId ? { pairId: q.pairId } : {}),
-    topicId: q.topicId,
-    stem: q.stem,
-    options: q.options,
-    difficulty: q.difficulty,
-    marks: q.marks,
-  }));
+  const questions = (await getResultQuestions(examId)).map(toExamQuestion);
   return exam?.shuffle && userId ? seededShuffle(questions, `${examId}:${userId}`) : questions;
 }
 
