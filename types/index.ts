@@ -16,6 +16,8 @@ export type Role = "student" | "teacher" | "admin";
 export interface User {
   id: string;
   role: Role;
+  /** Login ID. Bangladeshi mobile number, 11 ASCII digits: "01XXXXXXXXX". */
+  phone: string;
   name: LocalizedText;
   /** Students only. Shown with tabular numbers. */
   roll?: string;

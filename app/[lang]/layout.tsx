@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Noto_Sans_Bengali, Tiro_Bangla } from "next/font/google";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, locales } from "@/i18n";
@@ -17,6 +17,9 @@ const tiroBangla = Tiro_Bangla({
   weight: "400",
   style: ["normal", "italic"],
 });
+
+// viewport-fit=cover lets the student tab bar sit above the iPhone home indicator.
+export const viewport: Viewport = { viewportFit: "cover", themeColor: "#f6f7f9" };
 
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));

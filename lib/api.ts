@@ -37,13 +37,20 @@ const withStatus = (exam: Exam): ExamWithStatus => ({ ...copy(exam), status: sta
 
 // ---------------------------------------------------------------- people
 
-export async function getCurrentUser(): Promise<User> {
-  return copy(db.users.find((u) => u.id === db.CURRENT_USER_ID)!);
+/**
+ * MOCK login: the user with this phone and password, or null.
+ * `phone` must already be normalised to 11 ASCII digits ("01XXXXXXXXX").
+ * The logged-in user is read from the session cookie in lib/auth.ts.
+ */
+export async function login(phone: string, password: string): Promise<User | null> {
+  const user = db.users.find((u) => u.phone === phone);
+  return user && password === db.DEMO_PASSWORD ? copy(user) : null;
 }
 
-/** The friend the current user compares against (green highlight). */
-export async function getFriend(): Promise<User> {
-  return copy(db.users.find((u) => u.id === db.FRIEND_USER_ID)!);
+/** The friend a student compares against (green highlight), if any. */
+export async function getFriend(userId: string): Promise<User | null> {
+  const friend = db.users.find((u) => u.id === db.friendOf[userId]);
+  return friend ? copy(friend) : null;
 }
 
 export async function getUser(id: string): Promise<User | null> {
@@ -145,22 +152,23 @@ export async function getResultQuestions(examId: string): Promise<Question[]> {
  * The medium of a user's batch, or null if they have no batch (teachers
  * and admins can be in several). Students belong to one batch.
  */
-export async function getUserMedium(userId: string = db.CURRENT_USER_ID): Promise<Language | null> {
+export async function getUserMedium(userId: string): Promise<Language | null> {
   const user = db.users.find((u) => u.id === userId);
   const batch = user && db.batches.find((b) => b.id === user.batchIds[0]);
   return batch?.medium ?? null;
 }
 
 /**
- * Practice questions for a topic, in one language. `language` defaults to
- * the current student's batch medium (not the UI language); pass it
- * explicitly to override. With no batch and no language, returns all.
+ * Practice questions for a topic, in one language. Pass the student's
+ * `userId` and the language defaults to their batch medium (not the UI
+ * language); pass `language` to override. With neither, returns all.
  */
 export async function getTopicQuestions(
   topicId: string,
   options: { language?: Language; userId?: string } = {},
 ): Promise<Question[]> {
-  const language = options.language ?? (await getUserMedium(options.userId));
+  const language =
+    options.language ?? (options.userId ? await getUserMedium(options.userId) : null);
   return copy(
     db.questions.filter((q) => q.topicId === topicId && (!language || q.language === language)),
   );
@@ -208,8 +216,11 @@ export async function getAnswers(attemptId: string): Promise<Answer[]> {
 /**
  * Merit list for an exam: submitted attempts ranked by score.
  * Equal scores share a rank (1, 2, 2, 4); ties are listed by roll number.
+ * `viewerId` (the logged-in user) decides which row is "me" and which is
+ * "my friend"; teachers and admins pass nothing and see no highlights.
  */
-export async function getMeritList(examId: string): Promise<MeritRow[]> {
+export async function getMeritList(examId: string, viewerId?: string): Promise<MeritRow[]> {
+  const friendId = viewerId ? db.friendOf[viewerId] : undefined;
   const rows = db.attempts
     .filter((a) => a.examId === examId && a.submittedAt)
     .map((attempt) => {
@@ -223,8 +234,8 @@ export async function getMeritList(examId: string): Promise<MeritRow[]> {
         correct,
         wrong: own.length - correct - skipped,
         skipped,
-        isMe: attempt.userId === db.CURRENT_USER_ID,
-        isFriend: attempt.userId === db.FRIEND_USER_ID,
+        isMe: viewerId !== undefined && attempt.userId === viewerId,
+        isFriend: friendId !== undefined && attempt.userId === friendId,
       };
     })
     .sort((a, b) => b.attempt.score - a.attempt.score || (a.user.roll ?? "").localeCompare(b.user.roll ?? ""));

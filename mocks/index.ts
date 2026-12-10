@@ -12,7 +12,9 @@ export { questions } from "./questions";
 export { exams } from "./exams";
 export { attempts } from "./attempts";
 export { answers } from "./answers";
-export { CURRENT_USER_ID, FRIEND_USER_ID, MOCK_NOW } from "./session";
+export { MOCK_NOW } from "./session";
+export { friendOf } from "./friends";
+export { DEMO_PASSWORD } from "./credentials";
 
 // Guard the rule "an exam paper is always in its batch's medium" so a bad
 // edit to the mocks fails loudly (including during `next build`).

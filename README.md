@@ -16,6 +16,20 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Demo accounts (mock login)
+
+There is no backend yet. Login is checked against mock data in `mocks/`,
+and every demo account uses the password `demo1234`.
+
+| Role | Name | Phone |
+|---|---|---|
+| Student | Nusrat Jahan | 01911000101 |
+| Teacher | Kamrul Islam | 01811000011 |
+| Admin | Sharmin Akter | 01711000001 |
+
+All 14 students use 019110001 followed by 01 to 14 (see `mocks/users.ts`).
+The session cookie is not signed: it is for the mock only.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
