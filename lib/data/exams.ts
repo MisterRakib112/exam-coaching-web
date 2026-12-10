@@ -204,6 +204,9 @@ export async function getMeritList(examId: string, viewerId?: string): Promise<M
         skipped,
         isMe: viewerId !== undefined && attempt.userId === viewerId,
         isFriend: friendId !== undefined && attempt.userId === friendId,
+        // Only other students see the name hidden; teachers (no viewerId) see everyone.
+        nameHidden:
+          viewerId !== undefined && attempt.userId !== viewerId && Boolean(db.settings[attempt.userId]?.hideName),
       };
     })
     .sort((a, b) => b.attempt.score - a.attempt.score || (a.user.roll ?? "").localeCompare(b.user.roll ?? ""));

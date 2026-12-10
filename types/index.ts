@@ -232,6 +232,8 @@ export interface MeritRow {
   skipped: number;
   isMe: boolean;
   isFriend: boolean;
+  /** The student hides their name from other students (never true for your own row). */
+  nameHidden: boolean;
 }
 
 export interface TopicStat {

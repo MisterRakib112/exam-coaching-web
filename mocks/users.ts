@@ -3,6 +3,30 @@ import type { User } from "@/types";
 const SSC = "b-ssc-2027";
 const HSC = "b-hsc-2026";
 
+const generated: [string, string][] = [
+  ["রহিম উদ্দিন", "Rahim Uddin"],
+  ["করিম হোসেন", "Karim Hossain"],
+  ["সুমাইয়া আক্তার", "Sumaiya Akter"],
+  ["ফাহিম রহমান", "Fahim Rahman"],
+  ["নাদিয়া ইসলাম", "Nadia Islam"],
+  ["সিয়াম আহমেদ", "Siam Ahmed"],
+  ["রিয়া দাস", "Riya Das"],
+  ["অনিক সাহা", "Anik Saha"],
+  ["তাহমিদ হাসান", "Tahmid Hasan"],
+  ["লামিয়া খান", "Lamia Khan"],
+  ["সাব্বির হোসেন", "Sabbir Hossain"],
+  ["মেহজাবিন চৌধুরী", "Mehjabin Chowdhury"],
+  ["অর্ণব রায়", "Arnob Roy"],
+  ["পূজা সরকার", "Puja Sarkar"],
+  ["জুবায়ের আলম", "Jubayer Alam"],
+  ["তাসফিয়া নূর", "Tasfia Noor"],
+  ["রিফাত করিম", "Rifat Karim"],
+  ["ইশরাত জাহান", "Ishrat Jahan"],
+];
+
+/** Ids of the generated students (u-s15 … u-s32). */
+export const generatedStudentIds = generated.map((_, i) => `u-s${String(15 + i).padStart(2, "0")}`);
+
 export const users: User[] = [
   // Admin
   { id: "u-a01", phone: "01711000001", role: "admin", name: { bn: "শারমিন আক্তার", en: "Sharmin Akter" }, batchIds: [] },
@@ -24,6 +48,17 @@ export const users: User[] = [
   { id: "u-s10", phone: "01911000110", role: "student", roll: "270110", name: { bn: "ইমরান খান", en: "Imran Khan" }, batchIds: [SSC] },
   { id: "u-s11", phone: "01911000111", role: "student", roll: "270111", name: { bn: "মিম আক্তার", en: "Mim Akter" }, batchIds: [SSC] },
   { id: "u-s12", phone: "01911000112", role: "student", roll: "270112", name: { bn: "শাকিল আহমেদ", en: "Shakil Ahmed" }, batchIds: [SSC] },
+
+  // 18 more SSC 2027 students so merit lists and leaderboards have a real
+  // "top 10 … gap … your rows" shape. Their answers are generated in answers.ts.
+  ...generated.map(([bn, en], i) => ({
+    id: `u-s${String(15 + i).padStart(2, "0")}`,
+    phone: `019110001${15 + i}`,
+    role: "student" as const,
+    roll: String(270113 + i),
+    name: { bn, en },
+    batchIds: [SSC],
+  })),
 
   // HSC 2026 students
   { id: "u-s13", phone: "01911000113", role: "student", roll: "260201", name: { bn: "আয়েশা সিদ্দিকা", en: "Ayesha Siddika" }, batchIds: [HSC] },

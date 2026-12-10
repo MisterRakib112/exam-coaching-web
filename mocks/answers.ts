@@ -1,6 +1,7 @@
 import type { Answer } from "@/types";
 import { exams } from "./exams";
 import { questions } from "./questions";
+import { generatedStudentIds } from "./users";
 
 /*
  * Answer sheets, one character per question in the exam's question order.
@@ -105,6 +106,51 @@ export const inProgress: Record<string, string[]> = {
   "e-chem-01": ["u-s04", "u-s05", "u-s06"],
 };
 
+// ---------------------------------------------------------------- generated students
+
+/** Small seeded random generator, so the generated sheets never change. */
+function seeded(text: string) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  let state = h >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const FINISHED = ["e-phy-00", "e-chem-00", "e-hm-00", "e-phy-01", "e-hm-01"];
+
+for (const userId of generatedStudentIds) {
+  // Each generated student has a fixed skill between 0.45 and 0.95.
+  const skill = 0.45 + seeded(`skill:${userId}`)() * 0.5;
+  for (const examId of [...FINISHED, "e-chem-01"]) {
+    const random = seeded(`${examId}:${userId}`);
+    const presence = random();
+    if (examId === "e-chem-01") {
+      // Live exam: about a third have submitted, a quarter are still writing.
+      if (presence > 0.6) continue;
+      if (presence > 0.35) {
+        inProgress[examId].push(userId);
+        continue;
+      }
+    } else if (presence < 0.08) {
+      continue; // absent
+    }
+    const exam = exams.find((e) => e.id === examId)!;
+    const sheet = exam.questionIds
+      .map(() => {
+        const x = random();
+        return x < 0.08 ? "s" : x < 0.08 + skill * 0.92 ? "c" : "w";
+      })
+      .join("");
+    (outcomeSheets[examId] ??= {})[userId] = sheet;
+  }
+}
+
 const OPTION_IDS = ["a", "b", "c", "d"];
 
 function outcomeToLetters(examId: string, sheet: string): string {
@@ -120,11 +166,11 @@ function outcomeToLetters(examId: string, sheet: string): string {
 }
 
 /** Every submitted sheet as letters: examId → userId → "bcaa-cdc". */
-export const answerSheets: Record<string, Record<string, string>> = { ...letterSheets };
+export const answerSheets: Record<string, Record<string, string>> = structuredClone(letterSheets);
 for (const [examId, sheets] of Object.entries(outcomeSheets)) {
-  answerSheets[examId] = Object.fromEntries(
-    Object.entries(sheets).map(([userId, sheet]) => [userId, outcomeToLetters(examId, sheet)]),
-  );
+  for (const [userId, sheet] of Object.entries(sheets)) {
+    (answerSheets[examId] ??= {})[userId] = outcomeToLetters(examId, sheet);
+  }
 }
 
 export const attemptId = (examId: string, userId: string) => `att-${examId}-${userId}`;

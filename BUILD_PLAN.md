@@ -72,7 +72,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
   wrong, skipped and time taken, then a topic breakdown, then every
   question with the student's answer, the correct answer and the
   explanation. Works for mock past attempts and for an exam just submitted.
-- [ ] **09 · Merit list** `/student/exams/[examId]/merit`: top 10, then a gap,
+- [x] **09 · Merit list** `/student/exams/[examId]/merit`: top 10, then a gap,
   then the student's own row (yellow `bg-you`) with two above and two
   below. The friend's row is green (`bg-friend`). Roll numbers and marks use
   tabular numbers.
@@ -194,3 +194,6 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 08: The result's weakest topic is the one with the lowest share of right answers in that exam; if two tie, the one with more questions wins. If every answer is right, a short "well done" line takes the place of the Practise button.
 - 08: Your own score tile on the result page is yellow (bg-you). In the question review the right option has a teal tick and a wrong pick an ink cross: no red or green.
 - 08: The result page clears the answers saved on the device (exam:<userId>:<examId>), so the device copy lives only until the server has the attempt. Tested: manual submit and auto-submit at time-up both land on the result.
+- 09: Added 18 generated SSC students (u-s15 to u-s32) with seeded answer sheets (a fixed skill per student, about 8% absent), so merit lists have 30 rows and the gap shows. The batch now has 30 students.
+- 09: Merit list rows: top 10, then a "more students between" row, then you with two above and two below. If you are near the top, it is one unbroken list. Tied scores share a rank and are listed by roll number.
+- 09: A student who hides their name shows to other students as "Name hidden" with no roll number. Teachers still see every name. The setting is added in tasks 15 and 16.
