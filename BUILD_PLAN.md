@@ -99,7 +99,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - [x] **16 · Profile** `/student/profile`: name, roll, batch, medium, a topic
   mastery map (not started, weak, getting there, strong) for each subject,
   the name-hiding setting, language, and logout.
-- [ ] **17 · Notifications** `/student/notifications`: exam reminders,
+- [x] **17 · Notifications** `/student/notifications`: exam reminders,
   results out, live class starting, streak about to break. Unread ones are
   marked, and opening one goes to the right page.
 - [ ] **18 · Classes** `/student/classes`: a live class banner with "Join"
@@ -212,3 +212,6 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 15: The hide-my-name setting is a checkbox on Profile (#privacy), saved through a Server Action into the mock store, with a "Saved" toast. The leaderboard links to it.
 - 16: Mastery levels: no answers = not started, under 50% right = weak, 50–79% = getting there, 80%+ = strong (exams and practice together). Each level shows as a 3-step teal meter plus its name, so it never relies on colour, and yellow and green stay reserved for you and friend.
 - 16: The profile's language setting links to the same page in the other language, with a note that exam papers stay in the batch's medium.
+- 17: Task 03 asked for a notification bell in the student header; it is added here. The bell shows the unread count in an ink circle (not red) and loads behind <Suspense> because it reads the login cookie.
+- 17: Opening a notification is a small form (Server Action): it marks the item read, refreshes the student layout so the bell updates (revalidatePath), and goes to the item's page. Only in-app /student paths are followed. Announcements open the notifications page, where the full message is shown.
+- 17: Notification text is built from its kind and linked item in the reader's language (only ids are stored), so a reminder says "is live now", "starts in 7 days" or "has ended" depending on the exam.

@@ -342,6 +342,27 @@ export const en = {
     languageHint: "Labels and buttons. Exam papers stay in your batch's medium.",
     account: "Account",
   },
+  notifications: {
+    title: "Notifications",
+    bell: "Notifications",
+    bellUnread: "Notifications, {n} unread",
+    new: "New",
+    markAllRead: "Mark all as read",
+    empty: "No notifications",
+    emptyMessage: "Exam reminders, results, live classes and messages from teachers show here.",
+    examReminder: "Exam reminder",
+    examLiveNow: "{exam} is live now.",
+    examStarts: "{exam} starts {when}.",
+    examOver: "{exam} has ended.",
+    resultOut: "Result is out",
+    resultBody: "{exam}: see your score, rank and explanations.",
+    liveClass: "Live class starting",
+    liveClassBody: "{topic} with {teacher}.",
+    streak: "Your streak is about to break",
+    streakBody: "Finish today's review to keep your {n}-day streak.",
+    streakKept: "Today's review is done. Your streak is safe.",
+    announcement: "Message from {teacher}",
+  },
 };
 
 type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };

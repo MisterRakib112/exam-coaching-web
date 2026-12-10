@@ -3,16 +3,19 @@ import type { ReactNode } from "react";
 import type { Dictionary, Locale } from "@/i18n";
 import { LanguageSwitch } from "./language-switch";
 
-/** Top bar on every screen: [optional menu button] app name ... বাংলা | English */
+/** Top bar on every screen: [menu button] app name … [bell] বাংলা | English */
 export function Header({
   lang,
   t,
   start,
+  end,
 }: {
   lang: Locale;
   t: Dictionary;
   /** Shown before the app name, e.g. the menu button on teacher/admin screens. */
   start?: ReactNode;
+  /** Shown before the language switch, e.g. the student's notification bell. */
+  end?: ReactNode;
 }) {
   return (
     <header className="sticky top-0 z-20 border-b border-rule bg-paper">
@@ -24,7 +27,8 @@ export function Header({
         >
           {t.app.name}
         </Link>
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center">
+          {end}
           <LanguageSwitch current={lang} label={t.language.label} names={{ bn: t.language.bn, en: t.language.en }} />
         </div>
       </div>
