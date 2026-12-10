@@ -17,3 +17,4 @@ export * from "./data/classes";
 export * from "./data/compare";
 export * from "./data/leaderboard";
 export * from "./data/notifications";
+export * from "./data/teacher";

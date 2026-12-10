@@ -109,7 +109,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 
 ## Part C: teacher
 
-- [ ] **19 · Teacher home** `/teacher`: live exams with how many students
+- [x] **19 · Teacher home** `/teacher`: live exams with how many students
   started and submitted, upcoming exams, recent results, and the teacher's
   batches.
 - [ ] **20 · Question bank** `/teacher/questions`: search and filters
@@ -217,3 +217,6 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 17: Notification text is built from its kind and linked item in the reader's language (only ids are stored), so a reminder says "is live now", "starts in 7 days" or "has ended" depending on the exam.
 - 18: Recordings use a placeholder player (a dark box with a play icon and a note) instead of a YouTube embed, so the demo needs no outside video. Each chapter row shows its start time and opens practice for its topic.
 - 18: Classes is not in the 5-tab bar, so it is linked from Home (next to the live class banner) and from Practice ("More practice"). Join opens the mock meeting link in a new tab.
+- 19: The teacher menu is now Home, Exams, Question bank, Classes and Announcements, to match tasks 19–26. The old "Batches" and "Results" placeholders were removed: batches are listed on the teacher home, and results are inside each exam's analysis. The admin menu is Home, People, Batches and Syllabus (tasks 27–30).
+- 19: A teacher sees the exams and batches they teach (User.batchIds). The teacher home's primary button is Create exam. Live exams show started and submitted counts out of the batch size; finished exams show the batch average.
+- 19: Teacher data lives in lib/data/teacher.ts: exam stats, exam analysis, question create/edit/import with checks, exam builder publish, announcements, live classes and recordings.

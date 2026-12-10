@@ -10,8 +10,10 @@ export type NavIcon =
   | "profile"
   | "questionBank"
   | "batches"
-  | "users"
-  | "syllabus";
+  | "people"
+  | "syllabus"
+  | "classes"
+  | "announcements";
 
 export interface NavItem {
   href: string;
@@ -23,8 +25,8 @@ export interface NavItem {
 
 const sections: Record<Role, NavIcon[]> = {
   student: ["home", "exams", "practice", "results", "profile"],
-  teacher: ["home", "exams", "questionBank", "batches", "results"],
-  admin: ["home", "users", "batches", "syllabus", "exams"],
+  teacher: ["home", "exams", "questionBank", "classes", "announcements"],
+  admin: ["home", "people", "batches", "syllabus"],
 };
 
 /** URL folder for each section; Home is the role's root. */
@@ -36,8 +38,10 @@ const paths: Record<NavIcon, string> = {
   profile: "profile",
   questionBank: "questions",
   batches: "batches",
-  users: "users",
+  people: "people",
   syllabus: "syllabus",
+  classes: "classes",
+  announcements: "announcements",
 };
 
 export function navItems(role: Role, lang: Locale, t: Dictionary): NavItem[] {

@@ -6,8 +6,10 @@ import {
   GraduationCap,
   House,
   Library,
+  Megaphone,
   Target,
   UserCog,
+  Video,
   type LucideIcon,
 } from "lucide-react";
 import type { NavIcon } from "./nav";
@@ -20,6 +22,8 @@ export const navIcons: Record<NavIcon, LucideIcon> = {
   profile: CircleUser,
   questionBank: Library,
   batches: GraduationCap,
-  users: UserCog,
+  people: UserCog,
   syllabus: BookOpen,
+  classes: Video,
+  announcements: Megaphone,
 };
