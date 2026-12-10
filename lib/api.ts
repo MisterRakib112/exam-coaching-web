@@ -113,23 +113,12 @@ export async function getExam(id: string): Promise<ExamWithStatus | null> {
 }
 
 /**
- * The version of `question` in `language`, found through its pairId.
- * Falls back to the question itself when no such version exists.
+ * For the exam screen: the exam's own questions in exam order, WITHOUT
+ * answers or explanations. They are always in the batch's medium,
+ * whatever the UI language is.
  */
-function inLanguage(question: Question, language?: Language): Question {
-  if (!language || question.language === language || !question.pairId) return question;
-  return (
-    db.questions.find((q) => q.pairId === question.pairId && q.language === language) ?? question
-  );
-}
-
-/**
- * For the exam screen: questions in exam order, WITHOUT answers or
- * explanations. With `language`, each question is swapped for its
- * version in that language where one exists (see `getResultQuestions`).
- */
-export async function getExamQuestions(examId: string, language?: Language): Promise<ExamQuestion[]> {
-  return (await getResultQuestions(examId, language)).map((q) => ({
+export async function getExamQuestions(examId: string): Promise<ExamQuestion[]> {
+  return (await getResultQuestions(examId)).map((q) => ({
     id: q.id,
     language: q.language,
     ...(q.pairId ? { pairId: q.pairId } : {}),
@@ -142,30 +131,46 @@ export async function getExamQuestions(examId: string, language?: Language): Pro
 }
 
 /**
- * For result/review screens only: full questions with answers and
- * explanations, in exam order.
- *
- * With `language`, a question with a version in that language is swapped
- * for it; questions with no such version stay in their own language.
- * Answer.questionId is the version the student actually answered, so when
- * the language differs, match answers to questions by `pairId`.
+ * For result/review screens only: the exam's own questions with answers
+ * and explanations, in exam order. These are exactly the questions the
+ * student answered, so match answers to them by `Answer.questionId`.
  */
-export async function getResultQuestions(examId: string, language?: Language): Promise<Question[]> {
+export async function getResultQuestions(examId: string): Promise<Question[]> {
   const exam = db.exams.find((e) => e.id === examId);
   if (!exam) return [];
-  return copy(
-    exam.questionIds.map((id) => inLanguage(db.questions.find((q) => q.id === id)!, language)),
-  );
+  return copy(exam.questionIds.map((id) => db.questions.find((q) => q.id === id)!));
 }
 
-/** Questions for a topic, for practice. With `language`, only those written in it. */
-export async function getTopicQuestions(topicId: string, language?: Language): Promise<Question[]> {
+/**
+ * The medium of a user's batch, or null if they have no batch (teachers
+ * and admins can be in several). Students belong to one batch.
+ */
+export async function getUserMedium(userId: string = db.CURRENT_USER_ID): Promise<Language | null> {
+  const user = db.users.find((u) => u.id === userId);
+  const batch = user && db.batches.find((b) => b.id === user.batchIds[0]);
+  return batch?.medium ?? null;
+}
+
+/**
+ * Practice questions for a topic, in one language. `language` defaults to
+ * the current student's batch medium (not the UI language); pass it
+ * explicitly to override. With no batch and no language, returns all.
+ */
+export async function getTopicQuestions(
+  topicId: string,
+  options: { language?: Language; userId?: string } = {},
+): Promise<Question[]> {
+  const language = options.language ?? (await getUserMedium(options.userId));
   return copy(
     db.questions.filter((q) => q.topicId === topicId && (!language || q.language === language)),
   );
 }
 
-/** Every language version of a question (itself plus anything sharing its pairId). */
+/**
+ * Every language version of a question (itself plus anything sharing its
+ * pairId). For later use, e.g. a teacher copying an exam to a batch of
+ * the other medium.
+ */
 export async function getQuestionVersions(questionId: string): Promise<Question[]> {
   const question = db.questions.find((q) => q.id === questionId);
   if (!question) return [];

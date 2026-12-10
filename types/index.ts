@@ -31,6 +31,8 @@ export interface Batch {
   name: LocalizedText;
   level: Level;
   year: number;
+  /** Language the batch is taught and examined in. Every exam paper for it is in this medium. */
+  medium: Language;
   subjectIds: string[];
   teacherIds: string[];
 }
@@ -74,7 +76,11 @@ export interface QuestionOption {
 export interface Question {
   id: string;
   language: Language;
-  /** Shared by the bn and en versions of the same question; absent if there is only one. */
+  /**
+   * Shared by the bn and en versions of the same question; absent if
+   * there is only one. Not used to swap languages in an exam — it is for
+   * tools like copying an exam to a batch of the other medium.
+   */
   pairId?: string;
   topicId: string;
   /** May contain inline KaTeX between `$…$`. */
@@ -99,6 +105,7 @@ export interface Exam {
   title: LocalizedText;
   batchId: string;
   subjectId: string;
+  /** All in the batch's medium. The paper's language never follows the UI language. */
   questionIds: string[];
   durationMinutes: number;
   totalMarks: number;

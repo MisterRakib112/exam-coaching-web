@@ -1,8 +1,8 @@
 import type { Exam } from "@/types";
 
 // Relative to MOCK_NOW (2026-12-11 10:30 Dhaka): two finished, one live, one upcoming.
-// questionIds point at the Bangla versions; api.ts can swap in the English
-// version of each question through its pairId.
+// The SSC batch's medium is Bangla, so every paper uses the "-bn" questions.
+// mocks/index.ts checks that each exam's questions match its batch's medium.
 export const exams: Exam[] = [
   {
     id: "e-phy-01",
