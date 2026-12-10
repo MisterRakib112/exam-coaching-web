@@ -1,0 +1,60 @@
+import type { Dictionary } from "./en";
+
+export const bn: Dictionary = {
+  app: {
+    name: "পরীক্ষা কোচিং",
+    tagline: "পরীক্ষা দাও, ফলাফল দেখো, দুর্বল অধ্যায় ঠিক করো।",
+  },
+  language: {
+    label: "ভাষা",
+    bn: "বাংলা",
+    en: "English",
+  },
+  nav: {
+    home: "হোম",
+    exams: "পরীক্ষা",
+    results: "ফলাফল",
+    practice: "অনুশীলন",
+    profile: "প্রোফাইল",
+  },
+  roles: {
+    student: "শিক্ষার্থী",
+    teacher: "শিক্ষক",
+    admin: "অ্যাডমিন",
+  },
+  actions: {
+    startExam: "পরীক্ষা শুরু করো",
+    submit: "জমা দাও",
+    next: "পরের প্রশ্ন",
+    previous: "আগের প্রশ্ন",
+    seeResult: "ফলাফল দেখো",
+    practice: "অনুশীলন করো",
+    retake: "আবার পরীক্ষা দাও",
+    back: "ফিরে যাও",
+  },
+  exam: {
+    live: "লাইভ",
+    upcoming: "আসন্ন",
+    finished: "সমাপ্ত",
+    questions: "প্রশ্ন",
+    marks: "নম্বর",
+    duration: "সময়",
+    minutes: "মিনিট",
+    timeLeft: "বাকি সময়",
+    negativeMark: "নেগেটিভ মার্ক",
+  },
+  result: {
+    score: "প্রাপ্ত নম্বর",
+    rank: "মেধাক্রম",
+    roll: "রোল",
+    name: "নাম",
+    correct: "সঠিক",
+    wrong: "ভুল",
+    skipped: "উত্তর দেওয়া হয়নি",
+    explanation: "ব্যাখ্যা",
+    weakTopics: "দুর্বল টপিক",
+    meritList: "মেধা তালিকা",
+    you: "তুমি",
+    friend: "বন্ধু",
+  },
+};

@@ -1,26 +1,34 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * "Merit list" design tokens. Colour names describe meaning, not hue:
+ *   you    — ALWAYS the current user's own row / score
+ *   friend — the friend being compared
+ *   live   — ONLY "live" badges and the last minute of the exam timer
+ */
+@theme {
+  --color-paper: #f6f7f9;
+  --color-ink: #1e2230;
+  --color-rule: #dadfe8;
+  --color-you: #ffe45c;
+  --color-friend: #9be7b4;
+  --color-primary: #0f5e63;
+  --color-live: #d7263d;
 }
 
+/* Font variables are set by next/font on <html> in app/[lang]/layout.tsx. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-noto-sans-bengali), ui-sans-serif, system-ui, sans-serif;
+  --font-exam: var(--font-tiro-bangla), serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Visible focus everywhere, in the brand teal. */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }

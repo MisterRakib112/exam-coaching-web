@@ -1,0 +1,225 @@
+/**
+ * The app's only data source. Today it serves mock data from mocks/;
+ * later each function becomes a real backend call with the same signature.
+ * Components must never import from mocks/ or fetch directly.
+ */
+import * as db from "@/mocks";
+import type {
+  Answer,
+  Attempt,
+  Batch,
+  Chapter,
+  ExamQuestion,
+  ExamStatus,
+  ExamWithStatus,
+  Exam,
+  MeritRow,
+  Question,
+  Role,
+  Subject,
+  Topic,
+  TopicStat,
+  User,
+} from "@/types";
+
+/** Return copies so callers can never mutate the mock "database". */
+const copy = <T>(value: T): T => structuredClone(value);
+
+function statusOf(exam: Exam, now = db.MOCK_NOW): ExamStatus {
+  const t = new Date(now).getTime();
+  if (t < new Date(exam.startsAt).getTime()) return "upcoming";
+  if (t < new Date(exam.endsAt).getTime()) return "live";
+  return "finished";
+}
+
+const withStatus = (exam: Exam): ExamWithStatus => ({ ...copy(exam), status: statusOf(exam) });
+
+// ---------------------------------------------------------------- people
+
+export async function getCurrentUser(): Promise<User> {
+  return copy(db.users.find((u) => u.id === db.CURRENT_USER_ID)!);
+}
+
+/** The friend the current user compares against (green highlight). */
+export async function getFriend(): Promise<User> {
+  return copy(db.users.find((u) => u.id === db.FRIEND_USER_ID)!);
+}
+
+export async function getUser(id: string): Promise<User | null> {
+  const user = db.users.find((u) => u.id === id);
+  return user ? copy(user) : null;
+}
+
+export async function getUsers(filter: { role?: Role; batchId?: string } = {}): Promise<User[]> {
+  return copy(
+    db.users.filter(
+      (u) =>
+        (!filter.role || u.role === filter.role) &&
+        (!filter.batchId || u.batchIds.includes(filter.batchId)),
+    ),
+  );
+}
+
+// ---------------------------------------------------------------- syllabus
+
+export async function getBatches(): Promise<Batch[]> {
+  return copy(db.batches);
+}
+
+export async function getBatch(id: string): Promise<Batch | null> {
+  const batch = db.batches.find((b) => b.id === id);
+  return batch ? copy(batch) : null;
+}
+
+export async function getSubjects(filter: { batchId?: string } = {}): Promise<Subject[]> {
+  const batch = filter.batchId ? db.batches.find((b) => b.id === filter.batchId) : undefined;
+  if (filter.batchId && !batch) return [];
+  return copy(batch ? db.subjects.filter((s) => batch.subjectIds.includes(s.id)) : db.subjects);
+}
+
+export async function getChapters(subjectId: string): Promise<Chapter[]> {
+  return copy(db.chapters.filter((c) => c.subjectId === subjectId).sort((a, b) => a.order - b.order));
+}
+
+export async function getTopics(chapterId: string): Promise<Topic[]> {
+  return copy(db.topics.filter((t) => t.chapterId === chapterId));
+}
+
+export async function getTopic(id: string): Promise<Topic | null> {
+  const topic = db.topics.find((t) => t.id === id);
+  return topic ? copy(topic) : null;
+}
+
+// ---------------------------------------------------------------- exams
+
+export async function getExams(
+  filter: { batchId?: string; subjectId?: string; status?: ExamStatus } = {},
+): Promise<ExamWithStatus[]> {
+  return db.exams
+    .map(withStatus)
+    .filter(
+      (e) =>
+        (!filter.batchId || e.batchId === filter.batchId) &&
+        (!filter.subjectId || e.subjectId === filter.subjectId) &&
+        (!filter.status || e.status === filter.status),
+    )
+    .sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+}
+
+export async function getExam(id: string): Promise<ExamWithStatus | null> {
+  const exam = db.exams.find((e) => e.id === id);
+  return exam ? withStatus(exam) : null;
+}
+
+/** For the exam screen: questions in exam order, WITHOUT answers or explanations. */
+export async function getExamQuestions(examId: string): Promise<ExamQuestion[]> {
+  return (await getResultQuestions(examId)).map(({ id, topicId, stem, options, difficulty, marks }) => ({
+    id,
+    topicId,
+    stem,
+    options,
+    difficulty,
+    marks,
+  }));
+}
+
+/** For result/review screens only: full questions with answers and explanations. */
+export async function getResultQuestions(examId: string): Promise<Question[]> {
+  const exam = db.exams.find((e) => e.id === examId);
+  if (!exam) return [];
+  return copy(exam.questionIds.map((id) => db.questions.find((q) => q.id === id)!));
+}
+
+/** Questions for a topic, for practice. */
+export async function getTopicQuestions(topicId: string): Promise<Question[]> {
+  return copy(db.questions.filter((q) => q.topicId === topicId));
+}
+
+// ---------------------------------------------------------------- attempts & answers
+
+export async function getAttempts(filter: { examId?: string; userId?: string } = {}): Promise<Attempt[]> {
+  return copy(
+    db.attempts.filter(
+      (a) => (!filter.examId || a.examId === filter.examId) && (!filter.userId || a.userId === filter.userId),
+    ),
+  );
+}
+
+export async function getAttempt(id: string): Promise<Attempt | null> {
+  const attempt = db.attempts.find((a) => a.id === id);
+  return attempt ? copy(attempt) : null;
+}
+
+/** The given user's attempt at an exam, if any. */
+export async function getUserAttempt(examId: string, userId: string): Promise<Attempt | null> {
+  const attempt = db.attempts.find((a) => a.examId === examId && a.userId === userId);
+  return attempt ? copy(attempt) : null;
+}
+
+export async function getAnswers(attemptId: string): Promise<Answer[]> {
+  return copy(db.answers.filter((a) => a.attemptId === attemptId));
+}
+
+// ---------------------------------------------------------------- derived views
+
+/**
+ * Merit list for an exam: submitted attempts ranked by score.
+ * Equal scores share a rank (1, 2, 2, 4); ties are listed by roll number.
+ */
+export async function getMeritList(examId: string): Promise<MeritRow[]> {
+  const rows = db.attempts
+    .filter((a) => a.examId === examId && a.submittedAt)
+    .map((attempt) => {
+      const own = db.answers.filter((x) => x.attemptId === attempt.id);
+      const skipped = own.filter((x) => x.selectedOptionId === null).length;
+      const correct = own.filter((x) => x.isCorrect).length;
+      return {
+        rank: 0,
+        user: db.users.find((u) => u.id === attempt.userId)!,
+        attempt,
+        correct,
+        wrong: own.length - correct - skipped,
+        skipped,
+        isMe: attempt.userId === db.CURRENT_USER_ID,
+        isFriend: attempt.userId === db.FRIEND_USER_ID,
+      };
+    })
+    .sort((a, b) => b.attempt.score - a.attempt.score || (a.user.roll ?? "").localeCompare(b.user.roll ?? ""));
+
+  rows.forEach((row, i) => {
+    row.rank = i > 0 && row.attempt.score === rows[i - 1].attempt.score ? rows[i - 1].rank : i + 1;
+  });
+  return copy(rows);
+}
+
+/**
+ * Accuracy per topic across all of a user's submitted attempts, weakest
+ * first. Topics below `threshold` (default 60%) count as weak.
+ */
+export async function getTopicStats(userId: string): Promise<TopicStat[]> {
+  const attemptIds = new Set(
+    db.attempts.filter((a) => a.userId === userId && a.submittedAt).map((a) => a.id),
+  );
+  const byTopic = new Map<string, { correct: number; total: number }>();
+  for (const answer of db.answers) {
+    if (!attemptIds.has(answer.attemptId)) continue;
+    const topicId = db.questions.find((q) => q.id === answer.questionId)!.topicId;
+    const stat = byTopic.get(topicId) ?? { correct: 0, total: 0 };
+    stat.total += 1;
+    if (answer.isCorrect) stat.correct += 1;
+    byTopic.set(topicId, stat);
+  }
+  return copy(
+    [...byTopic.entries()]
+      .map(([topicId, s]) => ({
+        topic: db.topics.find((t) => t.id === topicId)!,
+        ...s,
+        accuracy: s.correct / s.total,
+      }))
+      .sort((a, b) => a.accuracy - b.accuracy || b.total - a.total),
+  );
+}
+
+export async function getWeakTopics(userId: string, threshold = 0.6): Promise<TopicStat[]> {
+  return (await getTopicStats(userId)).filter((s) => s.accuracy < threshold);
+}
