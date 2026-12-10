@@ -274,4 +274,15 @@ export const bn: Dictionary = {
     streakNow: "স্ট্রিক: টানা {n} দিন",
     streakNowOne: "স্ট্রিক: টানা {n} দিন",
   },
+  resultsPage: {
+    chartTitle: "সময়ের সঙ্গে তোমার নম্বর",
+    chartDesc: "প্রতিটি পরীক্ষায় তোমার শতকরা নম্বর, বাঁ দিকে সবচেয়ে পুরোনো।",
+    axis: "শতকরা",
+    pastExams: "আগের পরীক্ষা",
+    empty: "এখনো কোনো ফলাফল নেই",
+    emptyMessage: "পরীক্ষা দেওয়ার পর প্রতিটির নম্বর, শতকরা ও মেধাক্রম এখানে দেখাবে।",
+    compare: "বন্ধুর সঙ্গে তুলনা করো",
+    leaderboard: "সাপ্তাহিক লিডারবোর্ড",
+    pointLabel: "{exam}, {date}: {percent}",
+  },
 };

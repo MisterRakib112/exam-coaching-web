@@ -11,9 +11,10 @@ import type {
   MeritRow,
   Question,
   StudentExamItem,
+  Subject,
   TopicStat,
 } from "@/types";
-import { batchIdOf, copy, db, newId, nowIso, questionById, seededShuffle, statusOf, withStatus } from "./shared";
+import { batchIdOf, copy, db, newId, nowIso, percent, questionById, seededShuffle, statusOf, withStatus } from "./shared";
 
 // ---------------------------------------------------------------- exams
 
@@ -288,4 +289,34 @@ export async function getLatestResult(userId: string): Promise<LatestResult | nu
     rank: merit.find((r) => r.isMe)?.rank ?? 0,
     rankedCount: merit.length,
   };
+}
+
+export interface HistoryItem {
+  exam: ExamWithStatus;
+  subject: Subject;
+  attempt: Attempt;
+  /** 0–100 */
+  percent: number;
+  rank: number;
+  rankedCount: number;
+}
+
+/** Every exam the student submitted, oldest first, with percentage and rank. */
+export async function getResultsHistory(userId: string): Promise<HistoryItem[]> {
+  const attempts = db.attempts.filter((a) => a.userId === userId && a.submittedAt);
+  const items = await Promise.all(
+    attempts.map(async (attempt) => {
+      const exam = db.exams.find((e) => e.id === attempt.examId)!;
+      const merit = await getMeritList(exam.id, userId);
+      return {
+        exam: withStatus(exam),
+        subject: copy(db.subjects.find((s) => s.id === exam.subjectId)!),
+        attempt: copy(attempt),
+        percent: Math.max(0, percent(attempt.score, exam.totalMarks)),
+        rank: merit.find((r) => r.isMe)?.rank ?? 0,
+        rankedCount: merit.length,
+      };
+    }),
+  );
+  return items.sort((a, b) => a.exam.startsAt.localeCompare(b.exam.startsAt));
 }

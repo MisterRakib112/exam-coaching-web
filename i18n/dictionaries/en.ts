@@ -279,6 +279,17 @@ export const en = {
     streakNow: "Streak: {n} days in a row",
     streakNowOne: "Streak: {n} day in a row",
   },
+  resultsPage: {
+    chartTitle: "Your marks over time",
+    chartDesc: "Your percentage in each exam, oldest on the left.",
+    axis: "Percentage",
+    pastExams: "Past exams",
+    empty: "No results yet",
+    emptyMessage: "Your score, percentage and rank for each exam show here after you take it.",
+    compare: "Compare with your friend",
+    leaderboard: "Weekly leaderboard",
+    pointLabel: "{exam}, {date}: {percent}",
+  },
 };
 
 type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };

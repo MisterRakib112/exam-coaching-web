@@ -86,7 +86,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
   from earlier topics, picked with growing gaps (for example 1, 3, 7 and 14
   days after first practice). Finishing it keeps the streak. Show the
   streak on Home and Profile.
-- [ ] **13 · Results history** `/student/results`: past exams with score and
+- [x] **13 · Results history** `/student/results`: past exams with score and
   rank, and a simple line chart of percentage over time (plain SVG, no
   chart library needed).
 - [ ] **14 · Compare** `/student/results/compare`: the student (yellow)
@@ -204,3 +204,5 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 11: Try again is per subject, at /student/practice/mistakes/[subjectId]. It uses the same practice runner, and its one button goes back to the mistake book.
 - 12: Daily review: a topic is due 1, 3, 7, 14 or 30 days after it was first practised. It takes up to 3 questions per due topic (ones answered wrong first), tops up to 5 from other practised topics, and stops at 10. With no practice history there is nothing to review, and the page says so.
 - 12: The streak counts days in a row on which the daily review was finished, ending today or yesterday. Finishing today's review adds today. It shows on Home, the review page and Profile.
+- 13: The results chart is plain SVG (components/ui/line-chart.tsx): one series (your percentage per exam, 0 to 100%), a teal 2px line, yellow points with an ink ring (yellow = you), a quiet grid, and a direct label on the latest point only. Each point shows a tooltip on hover or keyboard focus. The past exam list below is the chart's table view.
+- 13: Results links to Compare (task 14) and the weekly leaderboard (task 15). Each past exam row opens its result.
