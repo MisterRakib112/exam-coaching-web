@@ -327,6 +327,21 @@ export const en = {
     saved: "Saved",
     saveFailed: "Could not save. Try again.",
   },
+  profile: {
+    details: "Your details",
+    medium: "Medium",
+    mediumBn: "Bangla medium",
+    mediumEn: "English version",
+    mastery: "Topic mastery",
+    masteryIntro: "How sure you are in each topic, from your exams and practice.",
+    notStarted: "Not started",
+    weak: "Weak",
+    gettingThere: "Getting there",
+    strong: "Strong",
+    language: "Language",
+    languageHint: "Labels and buttons. Exam papers stay in your batch's medium.",
+    account: "Account",
+  },
 };
 
 type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };

@@ -96,7 +96,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
   and "Most improved". Top 10 plus the student's own row with two above
   and two below. A setting in Profile lets a student hide their name from
   other students.
-- [ ] **16 · Profile** `/student/profile`: name, roll, batch, medium, a topic
+- [x] **16 · Profile** `/student/profile`: name, roll, batch, medium, a topic
   mastery map (not started, weak, getting there, strong) for each subject,
   the name-hiding setting, language, and logout.
 - [ ] **17 · Notifications** `/student/notifications`: exam reminders,
@@ -210,3 +210,5 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 14: Subject comparison uses the average exam percentage. Topic comparison uses the share of exam answers right (not practice), so everyone answered the same questions. The batch average includes every submitted attempt in the batch.
 - 15: Weekly leaderboard: "This week" ranks the average percentage of exams that started in the last 7 days. "Most improved" ranks this week's average minus last week's (the 7 days before), in percentage points, for students with exams in both weeks. Same top 10 + gap + your rows layout as the merit list.
 - 15: The hide-my-name setting is a checkbox on Profile (#privacy), saved through a Server Action into the mock store, with a "Saved" toast. The leaderboard links to it.
+- 16: Mastery levels: no answers = not started, under 50% right = weak, 50–79% = getting there, 80%+ = strong (exams and practice together). Each level shows as a 3-step teal meter plus its name, so it never relies on colour, and yellow and green stay reserved for you and friend.
+- 16: The profile's language setting links to the same page in the other language, with a note that exam papers stay in the batch's medium.

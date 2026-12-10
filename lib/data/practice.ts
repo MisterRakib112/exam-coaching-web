@@ -221,3 +221,42 @@ export async function completeDailyReview(userId: string): Promise<Streak> {
   if (!days.includes(today)) days.push(today);
   return getStreak(userId);
 }
+
+// ---------------------------------------------------------------- mastery
+
+export type MasteryLevel = "notStarted" | "weak" | "gettingThere" | "strong";
+
+export interface MasterySubject {
+  subject: Subject;
+  topics: { topic: Topic; level: MasteryLevel; correct: number; total: number }[];
+}
+
+/** Under 50% right = weak, 50–79% = getting there, 80%+ = strong, no answers = not started. */
+export function masteryLevel(correct: number, total: number): MasteryLevel {
+  if (total === 0) return "notStarted";
+  const share = correct / total;
+  return share < 0.5 ? "weak" : share < 0.8 ? "gettingThere" : "strong";
+}
+
+/** Every topic of the student's subjects (book order) with its mastery level. */
+export async function getMasteryMap(userId: string): Promise<MasterySubject[]> {
+  const stats = topicStatsFor(allAnswersOf(userId));
+  const batch = db.batches.find((b) => b.id === batchIdOf(userId));
+  if (!batch) return [];
+  return batch.subjectIds.map((subjectId) => {
+    const chapters = db.chapters.filter((c) => c.subjectId === subjectId).sort((a, b) => a.order - b.order);
+    return {
+      subject: copy(db.subjects.find((s) => s.id === subjectId)!),
+      topics: chapters.flatMap((chapter) =>
+        db.topics
+          .filter((t) => t.chapterId === chapter.id)
+          .map((topic) => {
+            const stat = stats.find((x) => x.topic.id === topic.id);
+            const correct = stat?.correct ?? 0;
+            const total = stat?.total ?? 0;
+            return { topic: copy(topic), level: masteryLevel(correct, total), correct, total };
+          }),
+      ),
+    };
+  });
+}
