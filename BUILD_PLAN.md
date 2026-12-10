@@ -122,7 +122,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - [x] **22 · Import questions** `/teacher/questions/import`: download a CSV
   template, upload a CSV, see a preview table with errors marked per row
   (missing topic, no correct option), and import only the valid rows.
-- [ ] **23 · Exam builder** `/teacher/exams/new`: details (title, batch,
+- [x] **23 · Exam builder** `/teacher/exams/new`: details (title, batch,
   subject, start time, duration, negative marking, shuffle), then pick
   questions by hand or by rule (for example 10 from one chapter), then a
   preview, then "Publish exam". Only questions in the batch's medium can
@@ -227,3 +227,6 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 21: After any write, Server Actions call afterWrite() (revalidatePath("/[lang]", "layout")), so pages kept from earlier visits refetch and never show old mock data. Practice refreshes only when a set finishes, so a set never reshuffles mid-way.
 - 22: CSV import is read in the browser (lib/csv.ts handles quotes, commas and new lines inside fields). Each row is checked and its problems are listed. Only ready rows are sent, and the server checks them again (validateQuestion) before saving. Correct may be a–d or ক–ঘ; blank marks mean 1; blank difficulty means medium.
 - 22: The template download includes a UTF-8 BOM so Excel shows Bangla correctly, plus one Bangla and one English example row. A list of topic ids is on the page. The file picker uses our own translated button, because the browser's "Choose file" text is not translated.
+- 23: Exam builder steps: 1 Details, 2 Questions (pick by hand, or by rule: "add N unused questions from a chapter", in book order), 3 Preview with Remove, then Publish exam. Only questions in the batch's medium and the chosen subject are offered, and the server checks this again.
+- 23: Published exams start at the chosen Dhaka time and stay open for their time plus 30 minutes. Total marks is the sum of question marks. If only one title is filled, it is used in both languages. Every student in the batch gets an exam reminder notification.
+- 23: A teacher can only publish for their own batches. After publishing, the builder opens the exam's analysis page (task 24).

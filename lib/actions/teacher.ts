@@ -1,9 +1,13 @@
 "use server";
 
 import {
+  createExam,
   createQuestion,
+  getTeacherBatches,
   importQuestions as importMany,
   updateQuestion,
+  type ExamError,
+  type ExamInput,
   type QuestionError,
   type QuestionInput,
 } from "@/lib/api";
@@ -42,4 +46,26 @@ export async function importQuestionRows(rows: QuestionInput[]): Promise<{ added
   const result = await importMany((Array.isArray(rows) ? rows : []).map(clean));
   afterWrite();
   return result;
+}
+
+/** Publish an exam from the builder. Returns its id, or what to fix. */
+export async function publishExam(input: ExamInput): Promise<{ ok: true; id: string } | { ok: false; errors: ExamError[] }> {
+  const user = await requireActionUser("teacher");
+  const data: ExamInput = {
+    titleBn: String(input?.titleBn ?? ""),
+    titleEn: String(input?.titleEn ?? ""),
+    batchId: String(input?.batchId ?? ""),
+    subjectId: String(input?.subjectId ?? ""),
+    startsAtLocal: String(input?.startsAtLocal ?? ""),
+    durationMinutes: Number(input?.durationMinutes),
+    negativeMark: Number(input?.negativeMark),
+    shuffle: Boolean(input?.shuffle),
+    questionIds: Array.isArray(input?.questionIds) ? input.questionIds.map(String).slice(0, 200) : [],
+  };
+  // A teacher can only publish for their own batches.
+  if (!(await getTeacherBatches(user.id)).some((b) => b.id === data.batchId)) return { ok: false, errors: ["batch"] };
+  const result = await createExam(data, user.id);
+  if (!result.exam) return { ok: false, errors: result.errors };
+  afterWrite();
+  return { ok: true, id: result.exam.id };
 }
