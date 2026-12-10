@@ -1,4 +1,5 @@
 import { CalendarClock, ClipboardList, Flame, RotateCcw, Video } from "lucide-react";
+import Link from "next/link";
 import { Suspense } from "react";
 import { getPageContext } from "@/components/shell/page-context";
 import { Badge } from "@/components/ui/badge";
@@ -113,7 +114,14 @@ async function HomeContent({ lang, t }: { lang: Locale; t: Dictionary }) {
 
       {/* 2. Live class banner, only while one is running. */}
       {liveClass && (
-        <Section title={t.home.liveClass}>
+        <Section
+          title={t.home.liveClass}
+          action={
+            <Link href={`${base}/classes`} className="flex min-h-11 items-center text-sm text-primary underline underline-offset-4">
+              {t.classes.allClasses}
+            </Link>
+          }
+        >
           <div className="flex items-center gap-3 border-y border-rule py-3">
             <Video aria-hidden className="size-6 shrink-0 text-live" />
             <div className="min-w-0 flex-1">

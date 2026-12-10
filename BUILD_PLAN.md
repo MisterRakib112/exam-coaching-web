@@ -102,7 +102,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - [x] **17 · Notifications** `/student/notifications`: exam reminders,
   results out, live class starting, streak about to break. Unread ones are
   marked, and opening one goes to the right page.
-- [ ] **18 · Classes** `/student/classes`: a live class banner with "Join"
+- [x] **18 · Classes** `/student/classes`: a live class banner with "Join"
   (opens the mock join link), and recorded classes split into topic
   chapters; each chapter links to practice for that topic. Use a simple
   video placeholder or a YouTube embed for the player.
@@ -215,3 +215,5 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 17: Task 03 asked for a notification bell in the student header; it is added here. The bell shows the unread count in an ink circle (not red) and loads behind <Suspense> because it reads the login cookie.
 - 17: Opening a notification is a small form (Server Action): it marks the item read, refreshes the student layout so the bell updates (revalidatePath), and goes to the item's page. Only in-app /student paths are followed. Announcements open the notifications page, where the full message is shown.
 - 17: Notification text is built from its kind and linked item in the reader's language (only ids are stored), so a reminder says "is live now", "starts in 7 days" or "has ended" depending on the exam.
+- 18: Recordings use a placeholder player (a dark box with a play icon and a note) instead of a YouTube embed, so the demo needs no outside video. Each chapter row shows its start time and opens practice for its topic.
+- 18: Classes is not in the 5-tab bar, so it is linked from Home (next to the live class banner) and from Practice ("More practice"). Join opens the mock meeting link in a new tab.

@@ -363,6 +363,23 @@ export const en = {
     streakKept: "Today's review is done. Your streak is safe.",
     announcement: "Message from {teacher}",
   },
+  classes: {
+    title: "Classes",
+    liveNow: "Live now",
+    upcoming: "Upcoming classes",
+    noUpcoming: "No classes scheduled",
+    noUpcomingMessage: "Your teachers have not scheduled the next live class yet.",
+    recorded: "Recorded classes",
+    noRecorded: "No recordings yet",
+    noRecordedMessage: "Recordings of past live classes show here, split by topic.",
+    chapters: "Chapters",
+    chapterHint: "Each chapter is one topic. Open it to practise that topic.",
+    videoPlaceholder: "Recording",
+    videoNote: "The video player shows here. This demo has no real video.",
+    minutes: "{n} min",
+    allClasses: "All classes",
+    joinHint: "Opens the class link in a new tab.",
+  },
 };
 
 type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };

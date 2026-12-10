@@ -1,4 +1,4 @@
-import { BookX, RotateCcw } from "lucide-react";
+import { BookX, RotateCcw, Video } from "lucide-react";
 import { Suspense } from "react";
 import { TopicPicker } from "@/components/practice/topic-picker";
 import { getPageContext } from "@/components/shell/page-context";
@@ -98,6 +98,13 @@ async function PracticeHome({ lang, t }: { lang: Locale; t: Dictionary }) {
               <span className="text-sm">{t.practice.mistakesHint}</span>
             </span>
             <span className="shrink-0 text-sm tabular-nums">{fill(mistakes.length === 1 ? t.mistakes.countOne : t.mistakes.count, { n: n(mistakes.length) })}</span>
+          </RuledRow>
+          <RuledRow href={`${base}/classes`}>
+            <Video aria-hidden className="size-6 shrink-0 text-primary" />
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold">{t.classes.title}</span>
+              <span className="text-sm">{t.classes.chapterHint}</span>
+            </span>
           </RuledRow>
           <RuledRow href={`${base}/review`}>
             <RotateCcw aria-hidden className="size-6 shrink-0 text-primary" />
