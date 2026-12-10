@@ -132,7 +132,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
   submitted; for finished exams the percentage correct per question, the
   wrong option chosen most, the batch's weak topics, and students below a
   chosen mark.
-- [ ] **25 · Announcements** `/teacher/announcements`: write a message to a
+- [x] **25 · Announcements** `/teacher/announcements`: write a message to a
   batch and see past messages.
 - [ ] **26 · Class schedule** `/teacher/classes`: schedule a live class
   (batch, topic, time, join link) and add a recording link with topic
@@ -232,3 +232,4 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 23: A teacher can only publish for their own batches. After publishing, the builder opens the exam's analysis page (task 24).
 - 24: Live exam analysis shows writing now / submitted / not started out of the batch, and refreshes every 15 seconds (router.refresh) with a Refresh now button. Upcoming exams show when they start and their questions. Finished exams show the batch average, % right per question, the most-picked wrong option, skips, the batch's weak topics, and a "students below a mark" filter (starts at 40% of total marks; absent students are listed apart).
 - 24: Teachers see only exams of their own batches. Opening another batch's exam shows "Exam not found".
+- 25: Announcements are written once, in the language the teacher types, and shown as written (like questions). Sending one notifies every student in that batch; students read it in their notifications. Teachers can only post to their own batches. Past messages cover all of the teacher's batches, from any teacher.

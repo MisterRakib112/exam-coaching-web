@@ -1,6 +1,7 @@
 "use server";
 
 import {
+  createAnnouncement,
   createExam,
   createQuestion,
   getTeacherBatches,
@@ -68,4 +69,14 @@ export async function publishExam(input: ExamInput): Promise<{ ok: true; id: str
   if (!result.exam) return { ok: false, errors: result.errors };
   afterWrite();
   return { ok: true, id: result.exam.id };
+}
+
+/** Send a message to one of the teacher's batches. */
+export async function postAnnouncement(batchId: string, message: string): Promise<{ ok: boolean; error?: "batch" | "message" }> {
+  const user = await requireActionUser("teacher");
+  if (!(await getTeacherBatches(user.id)).some((b) => b.id === batchId)) return { ok: false, error: "batch" };
+  const saved = await createAnnouncement(user.id, String(batchId), String(message ?? ""));
+  if (!saved) return { ok: false, error: "message" };
+  afterWrite();
+  return { ok: true };
 }
