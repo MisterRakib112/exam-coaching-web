@@ -290,6 +290,21 @@ export const en = {
     leaderboard: "Weekly leaderboard",
     pointLabel: "{exam}, {date}: {percent}",
   },
+  compare: {
+    title: "Compare",
+    intro: "You, your friend and the average of your batch.",
+    you: "You",
+    batchAverage: "Batch average",
+    bySubject: "By subject",
+    subjectNote: "Average percentage in this subject's exams.",
+    byTopic: "By topic",
+    topicNote: "Share of exam answers right in each topic. Everyone answered the same questions.",
+    notTaken: "No exam yet",
+    noFriend: "You have no friend to compare with yet. Your coaching centre can set one.",
+    empty: "Nothing to compare yet",
+    emptyMessage: "Take an exam first. Then you can see how you are doing next to your friend and your batch.",
+    topic: "Topic",
+  },
 };
 
 type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };

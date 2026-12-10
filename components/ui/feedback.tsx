@@ -99,7 +99,10 @@ export function ProgressBar({
           "h-full",
           tone === "primary" && "bg-primary",
           tone === "you" && "bg-you outline outline-1 -outline-offset-1 outline-ink/40",
-          tone === "friend" && "bg-friend outline outline-1 -outline-offset-1 outline-ink/40",
+          // Diagonal stripes give the friend's bar a texture as well as a colour,
+          // because green and yellow are close for some readers.
+          tone === "friend" &&
+            "bg-friend bg-[repeating-linear-gradient(135deg,rgb(30_34_48/0.28)_0_1.5px,transparent_1.5px_6px)] outline outline-1 -outline-offset-1 outline-ink/40",
           tone === "ink" && "bg-ink",
         )}
         style={{ width: `${pct}%` }}

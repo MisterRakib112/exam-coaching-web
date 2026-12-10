@@ -14,3 +14,4 @@ export * from "./data/syllabus";
 export * from "./data/exams";
 export * from "./data/practice";
 export * from "./data/classes";
+export * from "./data/compare";

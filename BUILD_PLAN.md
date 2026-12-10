@@ -89,7 +89,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - [x] **13 · Results history** `/student/results`: past exams with score and
   rank, and a simple line chart of percentage over time (plain SVG, no
   chart library needed).
-- [ ] **14 · Compare** `/student/results/compare`: the student (yellow)
+- [x] **14 · Compare** `/student/results/compare`: the student (yellow)
   against the friend (green) and the batch average, by subject and by
   topic.
 - [ ] **15 · Weekly leaderboard** `/student/leaderboard`: tabs "This week"
@@ -206,3 +206,5 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 12: The streak counts days in a row on which the daily review was finished, ending today or yesterday. Finishing today's review adds today. It shows on Home, the review page and Profile.
 - 13: The results chart is plain SVG (components/ui/line-chart.tsx): one series (your percentage per exam, 0 to 100%), a teal 2px line, yellow points with an ink ring (yellow = you), a quiet grid, and a direct label on the latest point only. Each point shows a tooltip on hover or keyboard focus. The past exam list below is the chart's table view.
 - 13: Results links to Compare (task 14) and the weekly leaderboard (task 15). Each past exam row opens its result.
+- 14: The palette validator (dataviz skill) fails the brand pair: yellow #FFE45C and green #9BE7B4 are only ΔE 14.0 apart for normal vision (floor 15), and both are under 3:1 contrast on the page background. CLAUDE.md fixes those colours, so they stay. Colour never carries identity alone: every bar is in a named row with its value, bars have an ink outline, the friend's bar has diagonal stripes, and the topic table names every column.
+- 14: Subject comparison uses the average exam percentage. Topic comparison uses the share of exam answers right (not practice), so everyone answered the same questions. The batch average includes every submitted attempt in the batch.
