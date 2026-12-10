@@ -134,7 +134,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
   chosen mark.
 - [x] **25 · Announcements** `/teacher/announcements`: write a message to a
   batch and see past messages.
-- [ ] **26 · Class schedule** `/teacher/classes`: schedule a live class
+- [x] **26 · Class schedule** `/teacher/classes`: schedule a live class
   (batch, topic, time, join link) and add a recording link with topic
   chapter times.
 
@@ -233,3 +233,5 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 24: Live exam analysis shows writing now / submitted / not started out of the batch, and refreshes every 15 seconds (router.refresh) with a Refresh now button. Upcoming exams show when they start and their questions. Finished exams show the batch average, % right per question, the most-picked wrong option, skips, the batch's weak topics, and a "students below a mark" filter (starts at 40% of total marks; absent students are listed apart).
 - 24: Teachers see only exams of their own batches. Opening another batch's exam shows "Exam not found".
 - 25: Announcements are written once, in the language the teacher types, and shown as written (like questions). Sending one notifies every student in that batch; students read it in their notifications. Teachers can only post to their own batches. Past messages cover all of the teacher's batches, from any teacher.
+- 26: Class schedule has two forms in tabs (Live class, Recording), so only one primary button shows at a time. Join and video links must start with http(s). Chapter start times are typed as mm:ss (or h:mm:ss), must fall within the video, and are sorted by time when saved.
+- 26: New live classes and recordings show at once on the students' Classes page for that batch. Recording titles are stored once, in the language the teacher typed, like announcements.

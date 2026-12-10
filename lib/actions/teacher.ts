@@ -2,12 +2,18 @@
 
 import {
   createAnnouncement,
+  createLiveClass,
+  createRecording,
   createExam,
   createQuestion,
   getTeacherBatches,
   importQuestions as importMany,
   updateQuestion,
+  type ClassError,
+  type ClassInput,
   type ExamError,
+  type RecordingError,
+  type RecordingInput,
   type ExamInput,
   type QuestionError,
   type QuestionInput,
@@ -79,4 +85,37 @@ export async function postAnnouncement(batchId: string, message: string): Promis
   if (!saved) return { ok: false, error: "message" };
   afterWrite();
   return { ok: true };
+}
+
+/** Schedule a live class for one of the teacher's batches. */
+export async function scheduleClass(input: ClassInput): Promise<{ ok: boolean; errors: ClassError[] }> {
+  const user = await requireActionUser("teacher");
+  if (!(await getTeacherBatches(user.id)).some((b) => b.id === input?.batchId)) return { ok: false, errors: ["batch"] };
+  const result = await createLiveClass(user.id, {
+    batchId: String(input.batchId),
+    topicId: String(input?.topicId ?? ""),
+    startsAtLocal: String(input?.startsAtLocal ?? ""),
+    durationMinutes: Number(input?.durationMinutes),
+    joinUrl: String(input?.joinUrl ?? ""),
+  });
+  if (result.liveClass) afterWrite();
+  return { ok: Boolean(result.liveClass), errors: result.errors };
+}
+
+/** Add a recording with topic chapters for one of the teacher's batches. */
+export async function saveRecording(input: RecordingInput): Promise<{ ok: boolean; errors: RecordingError[] }> {
+  const user = await requireActionUser("teacher");
+  if (!(await getTeacherBatches(user.id)).some((b) => b.id === input?.batchId)) return { ok: false, errors: ["batch"] };
+  const result = await createRecording(user.id, {
+    batchId: String(input.batchId),
+    title: String(input?.title ?? ""),
+    videoUrl: String(input?.videoUrl ?? ""),
+    recordedOn: String(input?.recordedOn ?? ""),
+    durationMinutes: Number(input?.durationMinutes),
+    chapters: Array.isArray(input?.chapters)
+      ? input.chapters.slice(0, 30).map((c) => ({ topicId: String(c?.topicId ?? ""), start: String(c?.start ?? "") }))
+      : [],
+  });
+  if (result.recording) afterWrite();
+  return { ok: Boolean(result.recording), errors: result.errors };
 }
