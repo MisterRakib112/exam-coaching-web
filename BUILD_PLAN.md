@@ -127,7 +127,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
   questions by hand or by rule (for example 10 from one chapter), then a
   preview, then "Publish exam". Only questions in the batch's medium can
   be picked.
-- [ ] **24 · Exam list and analysis** `/teacher/exams` and
+- [x] **24 · Exam list and analysis** `/teacher/exams` and
   `/teacher/exams/[examId]`: for live exams a live count of started and
   submitted; for finished exams the percentage correct per question, the
   wrong option chosen most, the batch's weak topics, and students below a
@@ -230,3 +230,5 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 23: Exam builder steps: 1 Details, 2 Questions (pick by hand, or by rule: "add N unused questions from a chapter", in book order), 3 Preview with Remove, then Publish exam. Only questions in the batch's medium and the chosen subject are offered, and the server checks this again.
 - 23: Published exams start at the chosen Dhaka time and stay open for their time plus 30 minutes. Total marks is the sum of question marks. If only one title is filled, it is used in both languages. Every student in the batch gets an exam reminder notification.
 - 23: A teacher can only publish for their own batches. After publishing, the builder opens the exam's analysis page (task 24).
+- 24: Live exam analysis shows writing now / submitted / not started out of the batch, and refreshes every 15 seconds (router.refresh) with a Refresh now button. Upcoming exams show when they start and their questions. Finished exams show the batch average, % right per question, the most-picked wrong option, skips, the batch's weak topics, and a "students below a mark" filter (starts at 40% of total marks; absent students are listed apart).
+- 24: Teachers see only exams of their own batches. Opening another batch's exam shows "Exam not found".
