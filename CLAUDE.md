@@ -27,5 +27,18 @@ explanations → weak topics → practice → re-test later.
 - Lists are ruled rows like a printed merit list, not card grids.
 
 ## Workflow
-- Build one screen per task. Show me the plan before writing code.
+- BUILD_PLAN.md is the task list for the whole frontend. When I ask you to
+  work through it, run in autonomous mode: do the tasks in order, do NOT stop
+  to ask for approval, and follow the "Rules for the autonomous build" in it.
+- For one-off requests outside BUILD_PLAN.md: show me a short plan first.
 - Run `npm run lint` and `npm run build` before saying a task is done.
+
+## How to talk to me
+- I am still learning. Explain in simple English, short sentences, no jargon.
+- After every task, end with exactly three things:
+  1. What I can see now: the URL to open (for example http://localhost:3000/bn/exams)
+     and what should appear on the screen.
+  2. The command to run if the dev server is not running: `npm run dev`
+  3. One line on what we will build next.
+- Do not list every file you changed unless I ask.
+- Commit to Git yourself when a task passes lint and build, then tell me.

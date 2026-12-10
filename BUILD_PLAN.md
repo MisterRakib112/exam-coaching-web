@@ -1,0 +1,176 @@
+# Build plan: exam coaching system frontend
+
+This file is the task list for building the whole frontend with mock data.
+Work through it from top to bottom. The checkboxes are the progress record:
+tick a task (`- [x]`) only after it passes the checks below.
+
+## Rules for the autonomous build
+
+1. Do the tasks in order. Do not stop to ask me for approval between tasks.
+2. Read CLAUDE.md and follow it on every task (colours, fonts, Bangla and
+   English, mobile first, one primary button per screen, all data through
+   `lib/api.ts`).
+3. After each task:
+   - run `npm run lint` and `npm run build`, and fix every error;
+   - open the new pages at 360px width in both `/bn` and `/en` and fix
+     anything that overflows or breaks;
+   - tick the task in this file;
+   - commit with the message `task NN: short description` and push to `main`.
+4. If something is unclear, make the simplest sensible choice, write it under
+   "Decisions" at the bottom of this file, and keep going. Only stop if you
+   are truly blocked (for example, a package will not install).
+5. If your context is getting full, finish the current task, commit, and
+   continue. This file is your memory: the next unticked task is where to
+   resume.
+6. Keep components small and reusable (put shared UI in `components/`).
+   Every user-facing word goes in the i18n dictionaries, in both languages.
+7. Every page needs a loading state, an empty state that tells the user what
+   to do, and an error state.
+8. No real backend. Writes (new question, new exam, enrolment, answers) go
+   through `lib/api.ts` into a mock store. Pick the simplest approach that
+   keeps components calling `lib/api.ts`, and record it under "Decisions".
+
+All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
+
+---
+
+## Part A: shell and login
+
+- [ ] **01 · Shared UI kit.** `components/ui`: Button (primary, secondary,
+  ghost), TextInput, Select, Checkbox, Radio, Tabs, Badge, RuledList and
+  RuledRow (the merit-list row style), EmptyState, Spinner, Dialog,
+  Toast, ProgressBar. Install KaTeX and add a `<MathText>` component that
+  renders `$...$` inside Bangla or English text.
+- [x] **02 · Mock login and session.** (Done in commit e87dfea.) `/login`: phone number and password,
+  with demo accounts listed on the page (one student, one teacher, one
+  admin). Store the mock session so it is easy to replace with real auth
+  later. Logging out goes back to `/login`. Unknown roles cannot open
+  another role's pages.
+- [x] **03 · Layouts.** (Done in commit e87dfea; role pages are "coming soon" placeholders to replace in later tasks.) Student layout: header (app name, language switch,
+  notifications bell) and a bottom tab bar (Home, Exams, Practice, Results,
+  Profile). Teacher and admin layouts: a sidebar on desktop that becomes a
+  menu on phones. After login each role lands on its own home page.
+
+## Part B: student
+
+- [ ] **04 · Student home** `/student`: the one next action first (live exam,
+  next exam countdown, or today's review), then a live class banner if one
+  is running, the latest result with rank, and the streak.
+- [ ] **05 · Exam list** `/student/exams`: tabs for Live, Upcoming and Past.
+  Each row shows title, subject, date, duration and marks.
+- [ ] **06 · Exam intro** `/student/exams/[examId]`: rules, number of
+  questions, duration, negative marking, and one "Start exam" button
+  (only active while the exam is live).
+- [ ] **07 · Exam screen** `/student/exams/[examId]/take`: one question at a
+  time with Previous and Next; a question grid showing answered, skipped
+  and marked-for-review; a timer that turns red (`text-live`) in the last
+  minute; every answer saved at once to local storage with a small "Saved"
+  note; reload returns to the same place; a confirm dialog before submit;
+  auto-submit at time up. Large tap targets. Math rendered with KaTeX.
+- [ ] **08 · Result** `/student/exams/[examId]/result`: first the weakest
+  topic with a "Practise this topic" button, then score, rank, correct,
+  wrong, skipped and time taken, then a topic breakdown, then every
+  question with the student's answer, the correct answer and the
+  explanation. Works for mock past attempts and for an exam just submitted.
+- [ ] **09 · Merit list** `/student/exams/[examId]/merit`: top 10, then a gap,
+  then the student's own row (yellow `bg-you`) with two above and two
+  below. The friend's row is green (`bg-friend`). Roll numbers and marks use
+  tabular numbers.
+- [ ] **10 · Practice** `/student/practice`: weak topics first, then
+  subject, chapter and topic pickers. `/student/practice/[topicId]`:
+  untimed questions with instant right or wrong feedback and the
+  explanation after each answer, and a summary at the end.
+- [ ] **11 · Mistake book** `/student/practice/mistakes`: every question the
+  student got wrong, grouped by subject, with "Try again".
+- [ ] **12 · Daily review and streak** `/student/review`: 5 to 10 questions
+  from earlier topics, picked with growing gaps (for example 1, 3, 7 and 14
+  days after first practice). Finishing it keeps the streak. Show the
+  streak on Home and Profile.
+- [ ] **13 · Results history** `/student/results`: past exams with score and
+  rank, and a simple line chart of percentage over time (plain SVG, no
+  chart library needed).
+- [ ] **14 · Compare** `/student/results/compare`: the student (yellow)
+  against the friend (green) and the batch average, by subject and by
+  topic.
+- [ ] **15 · Weekly leaderboard** `/student/leaderboard`: tabs "This week"
+  and "Most improved". Top 10 plus the student's own row with two above
+  and two below. A setting in Profile lets a student hide their name from
+  other students.
+- [ ] **16 · Profile** `/student/profile`: name, roll, batch, medium, a topic
+  mastery map (not started, weak, getting there, strong) for each subject,
+  the name-hiding setting, language, and logout.
+- [ ] **17 · Notifications** `/student/notifications`: exam reminders,
+  results out, live class starting, streak about to break. Unread ones are
+  marked, and opening one goes to the right page.
+- [ ] **18 · Classes** `/student/classes`: a live class banner with "Join"
+  (opens the mock join link), and recorded classes split into topic
+  chapters; each chapter links to practice for that topic. Use a simple
+  video placeholder or a YouTube embed for the player.
+
+## Part C: teacher
+
+- [ ] **19 · Teacher home** `/teacher`: live exams with how many students
+  started and submitted, upcoming exams, recent results, and the teacher's
+  batches.
+- [ ] **20 · Question bank** `/teacher/questions`: search and filters
+  (subject, chapter, topic, medium, difficulty); ruled-row list with the
+  stem preview.
+- [ ] **21 · Add or edit question** `/teacher/questions/new` and
+  `/teacher/questions/[id]/edit`: medium, topic (required), stem, four
+  options, correct option, explanation, difficulty and marks, with a live
+  KaTeX preview. Optional link to the other-language version (`pairId`).
+- [ ] **22 · Import questions** `/teacher/questions/import`: download a CSV
+  template, upload a CSV, see a preview table with errors marked per row
+  (missing topic, no correct option), and import only the valid rows.
+- [ ] **23 · Exam builder** `/teacher/exams/new`: details (title, batch,
+  subject, start time, duration, negative marking, shuffle), then pick
+  questions by hand or by rule (for example 10 from one chapter), then a
+  preview, then "Publish exam". Only questions in the batch's medium can
+  be picked.
+- [ ] **24 · Exam list and analysis** `/teacher/exams` and
+  `/teacher/exams/[examId]`: for live exams a live count of started and
+  submitted; for finished exams the percentage correct per question, the
+  wrong option chosen most, the batch's weak topics, and students below a
+  chosen mark.
+- [ ] **25 · Announcements** `/teacher/announcements`: write a message to a
+  batch and see past messages.
+- [ ] **26 · Class schedule** `/teacher/classes`: schedule a live class
+  (batch, topic, time, join link) and add a recording link with topic
+  chapter times.
+
+## Part D: admin
+
+- [ ] **27 · Admin overview** `/admin`: exam participation per batch,
+  average marks over time (simple SVG chart), and students at risk (missed
+  two exams in a row, or marks falling across three exams).
+- [ ] **28 · People** `/admin/people`: students and teachers with search;
+  add and edit forms.
+- [ ] **29 · Batches** `/admin/batches`: create a batch (name, level,
+  medium, year), enrol students, assign teachers.
+- [ ] **30 · Syllabus** `/admin/syllabus`: subject, chapter and topic tree
+  with add, rename and reorder.
+
+## Part E: finish
+
+- [ ] **31 · Not-found and error pages** in both languages, with a way back
+  home.
+- [ ] **32 · Installable app (PWA)**: web manifest, app icons, theme colour,
+  and an offline page that says what still works.
+- [ ] **33 · Final check**: visit every page at 360px and at desktop width,
+  in both languages, as all three roles; fix layout, contrast and focus
+  problems; make sure every button label matches what happens.
+- [ ] **34 · Build report**: write `BUILD_REPORT.md` with a list of every
+  page and its URL, the demo login details, how to run the app, the
+  decisions made, and anything not finished.
+
+---
+
+## Decisions
+
+(Write each choice you made here, one line each, with the task number.)
+
+- 02: Mock login uses a plain, unsigned cookie with role and user ID, read by lib/auth.ts (getCurrentUser, requireUser). Demo accounts are in README.md and mocks/credentials.ts.
+- 02: proxy.ts redirects logged-out users to login and users of the wrong role to their own home; pages also call requireUser(role).
+- 03: Icons come from lucide-react. Under 768px the teacher and admin sidebar opens as a native dialog from a menu button.
+- 03: Anything that reads the login cookie sits inside a Suspense boundary, as Cache Components requires.
+- 01: Task 01 (UI kit) was skipped before 02 and 03. Build it now and move the existing login and layout pieces onto it where that makes sense.
