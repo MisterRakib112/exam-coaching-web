@@ -3,6 +3,7 @@ import { lang as rootLang } from "next/root-params";
 import { Suspense } from "react";
 import { formatDigits, getDictionary, hasLocale, localize, type Dictionary } from "@/i18n";
 import type { Role } from "@/types";
+import { Loading } from "@/components/ui/feedback";
 import { RequireRole } from "./require-role";
 
 async function loadDictionary() {
@@ -11,13 +12,6 @@ async function loadDictionary() {
   return { lang, t: getDictionary(lang) };
 }
 
-function Loading({ t }: { t: Dictionary }) {
-  return (
-    <p role="status" className="mt-4 text-sm">
-      {t.common.loading}
-    </p>
-  );
-}
 
 /** Temporary page for sections that are not built yet. */
 export async function PlaceholderPage({
@@ -31,7 +25,7 @@ export async function PlaceholderPage({
   return (
     <>
       <h1 className="text-2xl font-semibold">{t.nav[title]}</h1>
-      <Suspense fallback={<Loading t={t} />}>
+      <Suspense fallback={<Loading label={t.common.loading} />}>
         <RequireRole role={role}>
           <p className="mt-4">{t.common.comingSoon}</p>
         </RequireRole>
@@ -46,7 +40,7 @@ export async function RoleHomePage({ role }: { role: Role }) {
   return (
     <>
       <h1 className="text-2xl font-semibold">{t.nav.home}</h1>
-      <Suspense fallback={<Loading t={t} />}>
+      <Suspense fallback={<Loading label={t.common.loading} />}>
         <RequireRole role={role}>
           {(user) => (
             <div className="mt-4 border-t border-rule">

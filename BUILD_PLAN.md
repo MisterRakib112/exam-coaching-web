@@ -36,7 +36,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 
 ## Part A: shell and login
 
-- [ ] **01 · Shared UI kit.** `components/ui`: Button (primary, secondary,
+- [x] **01 · Shared UI kit.** `components/ui`: Button (primary, secondary,
   ghost), TextInput, Select, Checkbox, Radio, Tabs, Badge, RuledList and
   RuledRow (the merit-list row style), EmptyState, Spinner, Dialog,
   Toast, ProgressBar. Install KaTeX and add a `<MathText>` component that
@@ -174,3 +174,8 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 03: Icons come from lucide-react. Under 768px the teacher and admin sidebar opens as a native dialog from a menu button.
 - 03: Anything that reads the login cookie sits inside a Suspense boundary, as Cache Components requires.
 - 01: Task 01 (UI kit) was skipped before 02 and 03. Build it now and move the existing login and layout pieces onto it where that makes sense.
+- 01: The kit lives in components/ui: Button and ButtonLink (primary, secondary, ghost), Field, TextInput, TextArea, Select, Checkbox, Radio, RadioGroup, Tabs, Badge, RuledList and RuledRow, Spinner, Loading, EmptyState, ErrorState, ProgressBar, Dialog (native <dialog>), Toast (ToastProvider in the root layout) and MathText.
+- 01: MathText turns `$...$` into KaTeX HTML with katex.renderToString, so it works in both server and client components. KaTeX's red error colour is replaced with ink.
+- 01: Form errors, wrong answers and KaTeX errors use ink with an icon, never red: red is kept for "live" and the timer's last minute. Green and yellow are kept for friend and you.
+- 01: The demo accounts are now listed on the login page (task 02 asked for this), read through api.getDemoAccounts().
+- 01: One error page, app/[lang]/error.tsx, covers every page. Client components that cannot get labels as props use useLocaleDictionary() from i18n/client.ts.

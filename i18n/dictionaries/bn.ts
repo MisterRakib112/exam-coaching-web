@@ -29,6 +29,11 @@ export const bn: Dictionary = {
     loading: "লোড হচ্ছে…",
     comingSoon: "এই স্ক্রিনটি শিগগিরই আসছে।",
     batch: "ব্যাচ",
+    close: "বন্ধ করো",
+    errorTitle: "কিছু একটা সমস্যা হয়েছে",
+    errorMessage: "পেজটি লোড হয়নি। আবার চেষ্টা করো, অথবা হোম পেজে ফিরে যাও।",
+    tryAgain: "আবার চেষ্টা করো",
+    goHome: "হোমে যাও",
   },
   auth: {
     title: "লগ ইন",
@@ -39,6 +44,8 @@ export const bn: Dictionary = {
     showPassword: "পাসওয়ার্ড দেখাও",
     hidePassword: "পাসওয়ার্ড লুকাও",
     loggingIn: "লগ ইন হচ্ছে…",
+    demoTitle: "ডেমো অ্যাকাউন্ট",
+    demoNote: "এটি একটি ডেমো, আসল কোনো অ্যাকাউন্ট নেই। সব ডেমো অ্যাকাউন্টের পাসওয়ার্ড {password}।",
     errors: {
       invalidPhone: "০১ দিয়ে শুরু হওয়া ১১ সংখ্যার ফোন নম্বর লেখো।",
       passwordRequired: "পাসওয়ার্ড লেখো।",

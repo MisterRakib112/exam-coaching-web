@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Noto_Sans_Bengali, Tiro_Bangla } from "next/font/google";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, locales } from "@/i18n";
+import "katex/dist/katex.min.css";
 import "../globals.css";
+import { ToastProvider } from "@/components/ui/toast";
 
 // UI font → Tailwind `font-sans` (the default).
 const notoSansBengali = Noto_Sans_Bengali({
@@ -46,7 +48,9 @@ export default async function RootLayout({
       lang={lang}
       className={`${notoSansBengali.variable} ${tiroBangla.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        <ToastProvider>{children}</ToastProvider>
+      </body>
     </html>
   );
 }

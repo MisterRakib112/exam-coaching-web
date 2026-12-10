@@ -47,6 +47,15 @@ export async function login(phone: string, password: string): Promise<User | nul
   return user && password === db.DEMO_PASSWORD ? copy(user) : null;
 }
 
+/** MOCK: one demo account per role (student, teacher, admin) for the login page. */
+export async function getDemoAccounts(): Promise<{ users: User[]; password: string }> {
+  const ids = ["u-s01", "u-t01", "u-a01"];
+  return {
+    users: copy(ids.map((id) => db.users.find((u) => u.id === id)!)),
+    password: db.DEMO_PASSWORD,
+  };
+}
+
 /** The friend a student compares against (green highlight), if any. */
 export async function getFriend(userId: string): Promise<User | null> {
   const friend = db.users.find((u) => u.id === db.friendOf[userId]);

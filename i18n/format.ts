@@ -8,6 +8,16 @@ export function localize(text: LocalizedText, locale: Locale): string {
 }
 
 /**
+ * Fill `{name}` placeholders: fill("Starts in {n} days", { n: "৩" }).
+ * Format numbers before passing them in.
+ */
+export function fill(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    key in values ? String(values[key]) : match,
+  );
+}
+
+/**
  * Swap digits in an ID-like string (roll, phone) without treating it as a
  * number, so leading zeros stay: "01911000101" → "০১৯১১০০০১০১" on bn.
  */

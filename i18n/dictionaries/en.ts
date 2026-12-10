@@ -34,6 +34,11 @@ export const en = {
     loading: "Loading…",
     comingSoon: "This screen is coming soon.",
     batch: "Batch",
+    close: "Close",
+    errorTitle: "Something went wrong",
+    errorMessage: "This page could not load. Try again, or go back to your home page.",
+    tryAgain: "Try again",
+    goHome: "Go to home",
   },
   auth: {
     title: "Log in",
@@ -44,6 +49,8 @@ export const en = {
     showPassword: "Show password",
     hidePassword: "Hide password",
     loggingIn: "Logging in…",
+    demoTitle: "Demo accounts",
+    demoNote: "This is a demo with no real accounts. Every demo account uses the password {password}.",
     errors: {
       invalidPhone: "Enter an 11-digit phone number that starts with 01.",
       passwordRequired: "Enter your password.",

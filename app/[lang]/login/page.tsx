@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/shell/header";
-import { getDictionary, hasLocale } from "@/i18n";
+import { RuledList, RuledRow } from "@/components/ui/ruled-list";
+import { fill, formatDigits, getDictionary, hasLocale, localize } from "@/i18n";
+import { getDemoAccounts } from "@/lib/api";
 import { login } from "@/lib/auth-actions";
 import { LoginForm } from "./login-form";
 
@@ -17,6 +19,7 @@ export default async function LoginPage({ params }: PageProps<"/[lang]/login">) 
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = getDictionary(lang);
+  const demo = await getDemoAccounts();
 
   return (
     <>
@@ -25,6 +28,28 @@ export default async function LoginPage({ params }: PageProps<"/[lang]/login">) 
         <h1 className="text-2xl font-semibold">{t.auth.title}</h1>
         <p className="mt-2">{t.auth.intro}</p>
         <LoginForm action={login.bind(null, lang)} labels={{ ...t.auth, logIn: t.actions.logIn }} />
+
+        <section aria-labelledby="demo-title" className="mt-10">
+          <h2 id="demo-title" className="font-semibold">
+            {t.auth.demoTitle}
+          </h2>
+          <p className="mt-1 text-sm">
+            {fill(t.auth.demoNote, { password: demo.password })}
+          </p>
+          <RuledList className="mt-3">
+            {demo.users.map((user) => (
+              <RuledRow key={user.id} innerClassName="justify-between">
+                <span>
+                  <span className="block text-sm font-semibold">{t.roles[user.role]}</span>
+                  <span className="text-sm">{localize(user.name, lang)}</span>
+                </span>
+                <span className="tabular-nums">
+                  {formatDigits(user.phone, lang)}
+                </span>
+              </RuledRow>
+            ))}
+          </RuledList>
+        </section>
       </main>
     </>
   );

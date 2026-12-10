@@ -3,6 +3,7 @@ import { lang as rootLang } from "next/root-params";
 import { Suspense } from "react";
 import { LogoutButton } from "@/components/shell/logout-button";
 import { RequireRole } from "@/components/shell/require-role";
+import { Loading } from "@/components/ui/feedback";
 import { formatDigits, getDictionary, hasLocale, localize, type Dictionary, type Locale } from "@/i18n";
 import { getBatch } from "@/lib/api";
 import type { User } from "@/types";
@@ -15,13 +16,7 @@ export default async function ProfilePage() {
   return (
     <>
       <h1 className="text-2xl font-semibold">{t.nav.profile}</h1>
-      <Suspense
-        fallback={
-          <p role="status" className="mt-4 text-sm">
-            {t.common.loading}
-          </p>
-        }
-      >
+      <Suspense fallback={<Loading label={t.common.loading} />}>
         <RequireRole role="student">{(user) => <ProfileDetails user={user} lang={lang} t={t} />}</RequireRole>
       </Suspense>
       <div className="mt-8">
