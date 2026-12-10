@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { defaultLocale, hasLocale } from "@/i18n/config";
 import { startAttempt, submitAttempt } from "@/lib/api";
 import { requireActionUser } from "@/lib/auth";
+import { afterWrite } from "./after-write";
 
 /** Record that the student opened a live exam (for the teacher's "started" count). */
 export async function startExam(examId: string): Promise<boolean> {
@@ -28,6 +29,7 @@ export async function submitExam(
   }
   const attempt = await submitAttempt(String(examId), user.id, clean, Number(elapsedSec) || 0);
   if (!attempt) return { ok: false };
+  afterWrite();
   const locale = hasLocale(lang) ? lang : defaultLocale;
   redirect(`/${locale}/student/exams/${encodeURIComponent(examId)}/result`);
 }

@@ -3,6 +3,7 @@
 import { completeDailyReview, recordPracticeAnswer } from "@/lib/api";
 import { requireActionUser } from "@/lib/auth";
 import type { PracticeMode } from "@/types";
+import { afterWrite } from "./after-write";
 
 export interface PracticeFeedback {
   isCorrect: boolean;
@@ -31,5 +32,17 @@ export async function answerPractice(
 /** Mark today's daily review as done; returns the new streak length. */
 export async function finishReview(): Promise<number> {
   const user = await requireActionUser("student");
-  return (await completeDailyReview(user.id)).days;
+  const days = (await completeDailyReview(user.id)).days;
+  afterWrite();
+  return days;
+}
+
+/**
+ * Called when a practice set reaches its summary: pages such as the
+ * mistake book and weak topics show the new answers next time. (Not after
+ * each answer, so the current set never reshuffles mid-way.)
+ */
+export async function practiceDone(): Promise<void> {
+  await requireActionUser("student");
+  afterWrite();
 }

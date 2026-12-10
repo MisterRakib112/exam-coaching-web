@@ -115,7 +115,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - [x] **20 · Question bank** `/teacher/questions`: search and filters
   (subject, chapter, topic, medium, difficulty); ruled-row list with the
   stem preview.
-- [ ] **21 · Add or edit question** `/teacher/questions/new` and
+- [x] **21 · Add or edit question** `/teacher/questions/new` and
   `/teacher/questions/[id]/edit`: medium, topic (required), stem, four
   options, correct option, explanation, difficulty and marks, with a live
   KaTeX preview. Optional link to the other-language version (`pairId`).
@@ -222,3 +222,6 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 19: Teacher data lives in lib/data/teacher.ts: exam stats, exam analysis, question create/edit/import with checks, exam builder publish, announcements, live classes and recordings.
 - 20: Question bank search and filters run in the browser over the whole bank (83 questions). Search matches words in the question or its subject/chapter/topic. Picking a subject resets chapter and topic. Each row shows medium, difficulty, marks and whether both languages exist, and opens the edit page.
 - 20: Teacher and admin screens use the polite Bangla form (আপনি: করুন, দেখুন). Student screens use the friendly form (তুমি: করো, দেখো), as coaching centres usually do.
+- 21: The add/edit question form previews the question, options (correct one ticked) and explanation live with KaTeX, exactly as students see them. It is checked on the server (lib/data/teacher.ts validateQuestion) and errors show per field with a summary that gets focus.
+- 21: Linking the other-language version (pairId) only offers questions in the other medium, on the same topic, that do not already have a partner in this medium. A new pair id is made from the partner's id when it had none.
+- 21: After any write, Server Actions call afterWrite() (revalidatePath("/[lang]", "layout")), so pages kept from earlier visits refetch and never show old mock data. Practice refreshes only when a set finishes, so a set never reshuffles mid-way.

@@ -162,7 +162,11 @@ export function validateQuestion(input: QuestionInput, editingId?: string): Ques
   if (!Number.isFinite(input.marks) || input.marks <= 0 || input.marks > 10) errors.push("marks");
   if (input.pairWithId) {
     const other = questionById(input.pairWithId);
-    if (!other || other.id === editingId || other.language === input.language || other.topicId !== input.topicId) {
+    // The other question must not already have a partner in this medium.
+    const taken =
+      other?.pairId &&
+      db.questions.some((q) => q.pairId === other.pairId && q.id !== other.id && q.id !== editingId && q.language === input.language);
+    if (!other || other.id === editingId || other.language === input.language || other.topicId !== input.topicId || taken) {
       errors.push("pair");
     }
   }

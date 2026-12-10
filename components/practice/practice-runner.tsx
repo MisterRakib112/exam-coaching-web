@@ -9,7 +9,7 @@ import { MathText } from "@/components/ui/math-text";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { fill, formatNumber, optionLabel } from "@/i18n/format";
-import { answerPractice, finishReview, type PracticeFeedback } from "@/lib/actions/practice";
+import { answerPractice, finishReview, practiceDone, type PracticeFeedback } from "@/lib/actions/practice";
 import { cx } from "@/lib/cx";
 import type { ExamQuestion, PracticeMode } from "@/types";
 
@@ -92,6 +92,7 @@ export function PracticeRunner({
       return;
     }
     setDone(true);
+    if (mode === "practice") void practiceDone();
     if (mode === "review") {
       try {
         setStreak(await finishReview());
