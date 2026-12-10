@@ -134,7 +134,7 @@ export const bn: Dictionary = {
     noUpcomingMessage: "শিক্ষক এখনো পরের পরীক্ষা দেননি। এই সময়ে দুর্বল টপিক অনুশীলন করো।",
     noPast: "এখনো কোনো আগের পরীক্ষা নেই",
     noPastMessage: "যে পরীক্ষাগুলো দিয়েছ, নম্বরসহ এখানে দেখাবে।",
-    submitted: "জমা দেওয়া হয়েছে",
+    submitted: "জমা হয়েছে",
     inProgress: "চলছে",
     missed: "দেওয়া হয়নি",
     noBatch: "তুমি এখনো কোনো ব্যাচে নেই",

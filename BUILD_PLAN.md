@@ -56,7 +56,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - [x] **04 · Student home** `/student`: the one next action first (live exam,
   next exam countdown, or today's review), then a live class banner if one
   is running, the latest result with rank, and the streak.
-- [ ] **05 · Exam list** `/student/exams`: tabs for Live, Upcoming and Past.
+- [x] **05 · Exam list** `/student/exams`: tabs for Live, Upcoming and Past.
   Each row shows title, subject, date, duration and marks.
 - [ ] **06 · Exam intro** `/student/exams/[examId]`: rules, number of
   questions, duration, negative marking, and one "Start exam" button
@@ -184,3 +184,4 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 04: Mock data grew: 3 more past exams (17 Nov, 24 Nov, 1 Dec), 16 more question pairs, practice history, review days, live classes, recordings, announcements and notifications. Physics Weekly Test 1 moved to 6 Dec so this week and last week both have exams.
 - 04: Home's next step order is: live exam first, then today's review, then the next exam's countdown. Its button says "Go to exam" (it opens the exam page) because "Start exam" is kept for the button that starts the timer.
 - 04: Bangla times use the 24-hour clock (no Latin "AM"), and Bangla ranks use ordinals (১ম, ২য়, ৩য়, ৪র্থ … ১১তম) through formatRank().
+- 05: The exam list opens on Live when an exam is live, otherwise on Upcoming. Past is newest first. Every row opens the exam page (task 06), which shows Start exam, Continue exam or See result.
