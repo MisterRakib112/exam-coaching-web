@@ -4,8 +4,9 @@ import { Suspense } from "react";
 import { LogoutButton } from "@/components/shell/logout-button";
 import { RequireRole } from "@/components/shell/require-role";
 import { Loading } from "@/components/ui/feedback";
+import { HideNameToggle } from "@/components/student/hide-name-toggle";
 import { fill, formatDigits, formatNumber, getDictionary, hasLocale, localize, type Dictionary, type Locale } from "@/i18n";
-import { getBatch, getStreak } from "@/lib/api";
+import { getBatch, getSettings, getStreak } from "@/lib/api";
 import type { User } from "@/types";
 
 export default async function ProfilePage() {
@@ -27,7 +28,11 @@ export default async function ProfilePage() {
 }
 
 async function ProfileDetails({ user, lang, t }: { user: User; lang: Locale; t: Dictionary }) {
-  const [batch, streak] = await Promise.all([user.batchIds[0] ? getBatch(user.batchIds[0]) : null, getStreak(user.id)]);
+  const [batch, streak, settings] = await Promise.all([
+    user.batchIds[0] ? getBatch(user.batchIds[0]) : null,
+    getStreak(user.id),
+    getSettings(user.id),
+  ]);
   const rows: [string, string][] = [
     [t.result.name, localize(user.name, lang)],
     ...(user.roll ? [[t.result.roll, formatDigits(user.roll, lang)] as [string, string]] : []),
@@ -37,6 +42,7 @@ async function ProfileDetails({ user, lang, t }: { user: User; lang: Locale; t: 
   ];
 
   return (
+    <>
     <dl className="mt-4 border-t border-rule">
       {rows.map(([label, value]) => (
         <div key={label} className="flex min-h-11 items-center justify-between gap-4 border-b border-rule py-2">
@@ -45,5 +51,20 @@ async function ProfileDetails({ user, lang, t }: { user: User; lang: Locale; t: 
         </div>
       ))}
     </dl>
+    <section id="privacy" aria-labelledby="privacy-title" className="mt-8 scroll-mt-20">
+      <h2 id="privacy-title" className="text-lg font-semibold">
+        {t.leaderboard.privacyTitle}
+      </h2>
+      <div className="mt-2 border-y border-rule py-2">
+        <HideNameToggle
+          initial={settings.hideName}
+          label={t.settings.hideName}
+          hint={t.settings.hideNameHint}
+          savedLabel={t.settings.saved}
+          failedLabel={t.settings.saveFailed}
+        />
+      </div>
+    </section>
+    </>
   );
 }

@@ -305,6 +305,28 @@ export const en = {
     emptyMessage: "Take an exam first. Then you can see how you are doing next to your friend and your batch.",
     topic: "Topic",
   },
+  leaderboard: {
+    title: "Weekly leaderboard",
+    thisWeek: "This week",
+    improved: "Most improved",
+    thisWeekNote: "Average percentage in exams from the last 7 days.",
+    improvedNote: "This week's average minus last week's, in percentage points.",
+    average: "Average",
+    change: "Change",
+    points: "{sign}{n} pts",
+    empty: "No exams this week yet",
+    emptyMessage: "The leaderboard fills in after this week's first exam.",
+    improvedEmpty: "Not enough exams to compare",
+    improvedEmptyMessage: "Students need an exam in both last week and this week to show here.",
+    notOnList: "You have no exam in this window, so you are not on this list yet.",
+    privacyTitle: "Privacy",
+  },
+  settings: {
+    hideName: "Hide my name from other students",
+    hideNameHint: "Other students see \"Name hidden\" instead of your name and roll on leaderboards and merit lists. Teachers still see it.",
+    saved: "Saved",
+    saveFailed: "Could not save. Try again.",
+  },
 };
 
 type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };

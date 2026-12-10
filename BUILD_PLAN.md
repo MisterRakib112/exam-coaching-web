@@ -92,7 +92,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - [x] **14 · Compare** `/student/results/compare`: the student (yellow)
   against the friend (green) and the batch average, by subject and by
   topic.
-- [ ] **15 · Weekly leaderboard** `/student/leaderboard`: tabs "This week"
+- [x] **15 · Weekly leaderboard** `/student/leaderboard`: tabs "This week"
   and "Most improved". Top 10 plus the student's own row with two above
   and two below. A setting in Profile lets a student hide their name from
   other students.
@@ -208,3 +208,5 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 13: Results links to Compare (task 14) and the weekly leaderboard (task 15). Each past exam row opens its result.
 - 14: The palette validator (dataviz skill) fails the brand pair: yellow #FFE45C and green #9BE7B4 are only ΔE 14.0 apart for normal vision (floor 15), and both are under 3:1 contrast on the page background. CLAUDE.md fixes those colours, so they stay. Colour never carries identity alone: every bar is in a named row with its value, bars have an ink outline, the friend's bar has diagonal stripes, and the topic table names every column.
 - 14: Subject comparison uses the average exam percentage. Topic comparison uses the share of exam answers right (not practice), so everyone answered the same questions. The batch average includes every submitted attempt in the batch.
+- 15: Weekly leaderboard: "This week" ranks the average percentage of exams that started in the last 7 days. "Most improved" ranks this week's average minus last week's (the 7 days before), in percentage points, for students with exams in both weeks. Same top 10 + gap + your rows layout as the merit list.
+- 15: The hide-my-name setting is a checkbox on Profile (#privacy), saved through a Server Action into the mock store, with a "Saved" toast. The leaderboard links to it.
