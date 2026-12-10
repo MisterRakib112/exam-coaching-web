@@ -58,7 +58,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
   is running, the latest result with rank, and the streak.
 - [x] **05 · Exam list** `/student/exams`: tabs for Live, Upcoming and Past.
   Each row shows title, subject, date, duration and marks.
-- [ ] **06 · Exam intro** `/student/exams/[examId]`: rules, number of
+- [x] **06 · Exam intro** `/student/exams/[examId]`: rules, number of
   questions, duration, negative marking, and one "Start exam" button
   (only active while the exam is live).
 - [ ] **07 · Exam screen** `/student/exams/[examId]/take`: one question at a
@@ -185,3 +185,5 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 04: Home's next step order is: live exam first, then today's review, then the next exam's countdown. Its button says "Go to exam" (it opens the exam page) because "Start exam" is kept for the button that starts the timer.
 - 04: Bangla times use the 24-hour clock (no Latin "AM"), and Bangla ranks use ordinals (১ম, ২য়, ৩য়, ৪র্থ … ১১তম) through formatRank().
 - 05: The exam list opens on Live when an exam is live, otherwise on Upcoming. Past is newest first. Every row opens the exam page (task 06), which shows Start exam, Continue exam or See result.
+- 06: With Cache Components, parts that read the URL (tab bar, sidebar links, language switch) must sit inside <Suspense> on pages like /exams/[examId]. They now show a plain version first (components/shell/nav-lists.tsx), then the version with the current page highlighted (nav-active.tsx).
+- 06: The exam page's Start exam button is greyed out (disabled) unless the exam is live, with a note saying when it opens or that it has ended. After submitting, the button becomes See result, with See merit list below it.

@@ -1,13 +1,12 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 
 /**
  * Below 768px: a menu button that opens the sidebar as a slide-in panel.
  * Uses <dialog> so focus is trapped, Escape closes it, and the page
- * behind is inert. Closes on backdrop click, link click and navigation.
+ * behind is inert. Closes on backdrop click and on any link click.
  */
 export function MobileDrawer({
   openLabel,
@@ -21,11 +20,6 @@ export function MobileDrawer({
   children: ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const pathname = usePathname();
-
-  useEffect(() => {
-    dialog.current?.close();
-  }, [pathname]);
 
   return (
     <>
