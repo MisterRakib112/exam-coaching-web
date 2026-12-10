@@ -82,7 +82,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
   explanation after each answer, and a summary at the end.
 - [x] **11 · Mistake book** `/student/practice/mistakes`: every question the
   student got wrong, grouped by subject, with "Try again".
-- [ ] **12 · Daily review and streak** `/student/review`: 5 to 10 questions
+- [x] **12 · Daily review and streak** `/student/review`: 5 to 10 questions
   from earlier topics, picked with growing gaps (for example 1, 3, 7 and 14
   days after first practice). Finishing it keeps the streak. Show the
   streak on Home and Profile.
@@ -202,3 +202,5 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 10: PracticeRunner (components/practice) is shared by topic practice, the mistake book and the daily review. Its summary offers Practise again (same questions) and a way back.
 - 11: The mistake book holds every question whose most recent answer (in an exam or in practice) was wrong or skipped. Answering it right removes it. Each mistake opens (native <details>) to show the wrong pick, the right answer and the explanation.
 - 11: Try again is per subject, at /student/practice/mistakes/[subjectId]. It uses the same practice runner, and its one button goes back to the mistake book.
+- 12: Daily review: a topic is due 1, 3, 7, 14 or 30 days after it was first practised. It takes up to 3 questions per due topic (ones answered wrong first), tops up to 5 from other practised topics, and stops at 10. With no practice history there is nothing to review, and the page says so.
+- 12: The streak counts days in a row on which the daily review was finished, ending today or yesterday. Finishing today's review adds today. It shows on Home, the review page and Profile.

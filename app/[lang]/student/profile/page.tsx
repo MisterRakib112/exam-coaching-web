@@ -4,8 +4,8 @@ import { Suspense } from "react";
 import { LogoutButton } from "@/components/shell/logout-button";
 import { RequireRole } from "@/components/shell/require-role";
 import { Loading } from "@/components/ui/feedback";
-import { formatDigits, getDictionary, hasLocale, localize, type Dictionary, type Locale } from "@/i18n";
-import { getBatch } from "@/lib/api";
+import { fill, formatDigits, formatNumber, getDictionary, hasLocale, localize, type Dictionary, type Locale } from "@/i18n";
+import { getBatch, getStreak } from "@/lib/api";
 import type { User } from "@/types";
 
 export default async function ProfilePage() {
@@ -27,12 +27,13 @@ export default async function ProfilePage() {
 }
 
 async function ProfileDetails({ user, lang, t }: { user: User; lang: Locale; t: Dictionary }) {
-  const batch = user.batchIds[0] ? await getBatch(user.batchIds[0]) : null;
+  const [batch, streak] = await Promise.all([user.batchIds[0] ? getBatch(user.batchIds[0]) : null, getStreak(user.id)]);
   const rows: [string, string][] = [
     [t.result.name, localize(user.name, lang)],
     ...(user.roll ? [[t.result.roll, formatDigits(user.roll, lang)] as [string, string]] : []),
     [t.auth.phone, formatDigits(user.phone, lang)],
     ...(batch ? [[t.common.batch, localize(batch.name, lang)] as [string, string]] : []),
+    [t.home.streak, fill(streak.days === 1 ? t.home.streakDay : t.home.streakDays, { n: formatNumber(streak.days, lang) })],
   ];
 
   return (
