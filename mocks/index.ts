@@ -1,4 +1,4 @@
-// Mock backend data. Only lib/api.ts should import from here.
+// Seed data for the mock backend. Only lib/mock-db.ts should import from here.
 import { batches } from "./batches";
 import { exams } from "./exams";
 import { questions } from "./questions";
@@ -12,6 +12,10 @@ export { questions } from "./questions";
 export { exams } from "./exams";
 export { attempts } from "./attempts";
 export { answers } from "./answers";
+export { practiceAnswers, reviewDays } from "./practice";
+export { settings, defaultSettings } from "./settings";
+export { notifications } from "./notifications";
+export { liveClasses, recordings, announcements } from "./classes";
 export { MOCK_NOW } from "./session";
 export { friendOf } from "./friends";
 export { DEMO_PASSWORD } from "./credentials";

@@ -53,7 +53,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 
 ## Part B: student
 
-- [ ] **04 · Student home** `/student`: the one next action first (live exam,
+- [x] **04 · Student home** `/student`: the one next action first (live exam,
   next exam countdown, or today's review), then a live class banner if one
   is running, the latest result with rank, and the streak.
 - [ ] **05 · Exam list** `/student/exams`: tabs for Live, Upcoming and Past.
@@ -179,3 +179,8 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 01: Form errors, wrong answers and KaTeX errors use ink with an icon, never red: red is kept for "live" and the timer's last minute. Green and yellow are kept for friend and you.
 - 01: The demo accounts are now listed on the login page (task 02 asked for this), read through api.getDemoAccounts().
 - 01: One error page, app/[lang]/error.tsx, covers every page. Client components that cannot get labels as props use useLocaleDictionary() from i18n/client.ts.
+- 04: Rule 8 (writes): lib/mock-db.ts keeps one in-memory copy of the seed data on globalThis. lib/api.ts functions read and change it, and Client Components save through Server Actions in lib/actions/ that call lib/api.ts. Saved data lasts until the server restarts.
+- 04: lib/api.ts is now one entry point that re-exports lib/data/*.ts (people, syllabus, exams, practice, classes…), so each file stays small. Pages still import only from lib/api.ts.
+- 04: Mock data grew: 3 more past exams (17 Nov, 24 Nov, 1 Dec), 16 more question pairs, practice history, review days, live classes, recordings, announcements and notifications. Physics Weekly Test 1 moved to 6 Dec so this week and last week both have exams.
+- 04: Home's next step order is: live exam first, then today's review, then the next exam's countdown. Its button says "Go to exam" (it opens the exam page) because "Start exam" is kept for the button that starts the timer.
+- 04: Bangla times use the 24-hour clock (no Latin "AM"), and Bangla ranks use ordinals (১ম, ২য়, ৩য়, ৪র্থ … ১১তম) through formatRank().

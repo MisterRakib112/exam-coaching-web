@@ -29,6 +29,16 @@ export const getCurrentUser = cache(async (): Promise<User | null> => {
 });
 
 /**
+ * For Server Actions (which cannot read the URL's language): the logged-in
+ * user with `role`, or an error. Never trust the client; call this first.
+ */
+export async function requireActionUser(role: Role): Promise<User> {
+  const user = await getCurrentUser();
+  if (!user || user.role !== role) throw new Error("Not allowed");
+  return user;
+}
+
+/**
  * The logged-in user. Logged out → login page. With `role`, a user with
  * another role is sent to their own home page.
  */

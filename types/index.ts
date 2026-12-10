@@ -115,6 +115,10 @@ export interface Exam {
   negativeMark: number;
   startsAt: ISODateTime;
   endsAt: ISODateTime;
+  /** Show questions in a different order to each student. */
+  shuffle?: boolean;
+  /** Who made it (teacher id). Missing for seeded exams. */
+  createdBy?: string;
 }
 
 /** Exam plus its status, worked out from the current time. */
@@ -142,6 +146,81 @@ export interface Answer {
   timeSpentSec: number;
 }
 
+// ---------------------------------------------------------------- practice, review, streak
+
+export type PracticeMode = "practice" | "review";
+
+/** One answer given outside an exam (practice, daily review, mistake retry). */
+export interface PracticeAnswer {
+  id: string;
+  userId: string;
+  questionId: string;
+  selectedOptionId: string;
+  isCorrect: boolean;
+  answeredAt: ISODateTime;
+  mode: PracticeMode;
+}
+
+export interface UserSettings {
+  /** Other students see "Hidden name" instead of this student's name on leaderboards. */
+  hideName: boolean;
+}
+
+// ---------------------------------------------------------------- notifications, classes, messages
+
+export type NotificationKind = "examReminder" | "resultOut" | "liveClass" | "streak" | "announcement";
+
+export interface AppNotification {
+  id: string;
+  userId: string;
+  kind: NotificationKind;
+  createdAt: ISODateTime;
+  read: boolean;
+  /** Where opening it goes, without the /bn or /en prefix: "/student/exams/e-chem-01". */
+  href: string;
+  examId?: string;
+  classId?: string;
+  announcementId?: string;
+}
+
+export interface LiveClass {
+  id: string;
+  batchId: string;
+  teacherId: string;
+  topicId: string;
+  startsAt: ISODateTime;
+  durationMinutes: number;
+  /** MOCK join link (meeting app). */
+  joinUrl: string;
+}
+
+export interface RecordingChapter {
+  topicId: string;
+  /** Seconds from the start of the video. */
+  startSec: number;
+}
+
+export interface Recording {
+  id: string;
+  batchId: string;
+  teacherId: string;
+  title: LocalizedText;
+  recordedAt: ISODateTime;
+  durationSec: number;
+  /** Video link. Empty = show the placeholder player. */
+  videoUrl: string;
+  chapters: RecordingChapter[];
+}
+
+/** A message from a teacher to a batch. Written in one language, like questions. */
+export interface Announcement {
+  id: string;
+  batchId: string;
+  teacherId: string;
+  message: string;
+  createdAt: ISODateTime;
+}
+
 // ---------------------------------------------------------------- derived views
 
 export interface MeritRow {
@@ -161,4 +240,49 @@ export interface TopicStat {
   total: number;
   /** 0–1. */
   accuracy: number;
+}
+
+/** Where a student is with one exam. */
+export type AttemptState = "notStarted" | "inProgress" | "submitted";
+
+export interface StudentExamItem {
+  exam: ExamWithStatus;
+  subject: Subject;
+  attemptState: AttemptState;
+  attempt?: Attempt;
+}
+
+/** Everything the result screen shows for one submitted attempt. */
+export interface ExamResult {
+  exam: ExamWithStatus;
+  subject: Subject;
+  attempt: Attempt;
+  /** Exam order. */
+  questions: Question[];
+  answers: Answer[];
+  correct: number;
+  wrong: number;
+  skipped: number;
+  timeTakenSec: number;
+  rank: number;
+  /** How many submitted attempts were ranked. */
+  rankedCount: number;
+  /** Weakest first. */
+  topics: TopicStat[];
+  /** The weakest topic, or null when every answer was right. */
+  weakestTopic: TopicStat | null;
+}
+
+export interface LatestResult {
+  exam: ExamWithStatus;
+  subject: Subject;
+  attempt: Attempt;
+  rank: number;
+  rankedCount: number;
+}
+
+export interface Streak {
+  /** Days in a row the daily review was finished. */
+  days: number;
+  doneToday: boolean;
 }

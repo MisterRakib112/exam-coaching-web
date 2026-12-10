@@ -1,16 +1,9 @@
-import { notFound } from "next/navigation";
-import { lang as rootLang } from "next/root-params";
 import { Suspense } from "react";
-import { formatDigits, getDictionary, hasLocale, localize, type Dictionary } from "@/i18n";
+import { formatDigits, localize, type Dictionary } from "@/i18n";
 import type { Role } from "@/types";
 import { Loading } from "@/components/ui/feedback";
+import { getPageContext } from "./page-context";
 import { RequireRole } from "./require-role";
-
-async function loadDictionary() {
-  const lang = await rootLang();
-  if (!hasLocale(lang)) notFound();
-  return { lang, t: getDictionary(lang) };
-}
 
 
 /** Temporary page for sections that are not built yet. */
@@ -21,7 +14,7 @@ export async function PlaceholderPage({
   role: Role;
   title: keyof Dictionary["nav"];
 }) {
-  const { t } = await loadDictionary();
+  const { t } = await getPageContext();
   return (
     <>
       <h1 className="text-2xl font-semibold">{t.nav[title]}</h1>
@@ -36,7 +29,7 @@ export async function PlaceholderPage({
 
 /** Each role's Home for now: a welcome line. The real home screens come later. */
 export async function RoleHomePage({ role }: { role: Role }) {
-  const { lang, t } = await loadDictionary();
+  const { lang, t } = await getPageContext();
   return (
     <>
       <h1 className="text-2xl font-semibold">{t.nav.home}</h1>

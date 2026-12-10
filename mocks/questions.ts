@@ -452,6 +452,246 @@ export const questions: Question[] = [
       en: "Avogadro's number $N_A = 6.022 \\times 10^{23}$.",
     },
   }),
+  // ------------------------------------------------------------ more SSC Physics
+  bilingual({
+    id: "q-phy-13",
+    topicId: "t-phy-friction",
+    difficulty: "easy",
+    stem: { bn: "নিচের কোনটি ঘর্ষণ কমানোর উপায়?", en: "Which of these reduces friction?" },
+    options: [
+      { bn: "তল অমসৃণ করা", en: "Making the surface rough" },
+      { bn: "লুব্রিক্যান্ট ব্যবহার করা", en: "Using a lubricant" },
+      { bn: "বস্তুর ভর বাড়ানো", en: "Increasing the mass" },
+      { bn: "তলের ওপর চাপ বাড়ানো", en: "Pressing harder on the surface" },
+    ],
+    answer: "b",
+    explanation: {
+      bn: "লুব্রিক্যান্ট (যেমন তেল, গ্রিজ) দুই তলের মাঝে পাতলা স্তর তৈরি করে, তাই ঘর্ষণ কমে।",
+      en: "A lubricant (oil, grease) puts a thin layer between the surfaces, so friction drops.",
+    },
+  }),
+  bilingual({
+    id: "q-phy-14",
+    topicId: "t-phy-friction",
+    difficulty: "easy",
+    stem: { bn: "ঘর্ষণ বল সবসময় কোন দিকে ক্রিয়া করে?", en: "In which direction does friction always act?" },
+    options: [
+      { bn: "গতির দিকে", en: "Along the motion" },
+      { bn: "গতির বিপরীত দিকে", en: "Against the motion" },
+      { bn: "গতির লম্ব দিকে", en: "At right angles to the motion" },
+      { bn: "ওপরের দিকে", en: "Upwards" },
+    ],
+    answer: "b",
+    explanation: {
+      bn: "ঘর্ষণ সবসময় আপেক্ষিক গতিকে বাধা দেয়, তাই এটি গতির বিপরীত দিকে ক্রিয়া করে।",
+      en: "Friction always opposes relative motion, so it acts against the motion.",
+    },
+  }),
+  bilingual({
+    id: "q-phy-15",
+    topicId: "t-phy-newton",
+    difficulty: "easy",
+    stem: { bn: "নিউটনের প্রথম গতিসূত্র থেকে কোন ধারণা পাওয়া যায়?", en: "Which idea comes from Newton's first law?" },
+    options: [
+      { bn: "জড়তা", en: "Inertia" },
+      { bn: "ত্বরণ", en: "Acceleration" },
+      { bn: "ভরবেগ", en: "Momentum" },
+      { bn: "শক্তি", en: "Energy" },
+    ],
+    answer: "a",
+    explanation: {
+      bn: "বাইরে থেকে বল প্রয়োগ না করলে বস্তু তার অবস্থা বজায় রাখে — এটাই জড়তা।",
+      en: "A body keeps its state unless a force acts on it — that is inertia.",
+    },
+  }),
+  bilingual({
+    id: "q-phy-16",
+    topicId: "t-phy-momentum",
+    difficulty: "medium",
+    stem: { bn: "ভরবেগের সংরক্ষণ সূত্র কখন প্রযোজ্য?", en: "When does conservation of momentum hold?" },
+    options: [
+      { bn: "যখন কোনো বাহ্যিক বল নেই", en: "When there is no external force" },
+      { bn: "যখন ঘর্ষণ আছে", en: "When there is friction" },
+      { bn: "শুধু বস্তু স্থির থাকলে", en: "Only when the bodies are at rest" },
+      { bn: "শুধু সমবেগে চললে", en: "Only at constant speed" },
+    ],
+    answer: "a",
+    explanation: {
+      bn: "বাহ্যিক বল না থাকলে কোনো ব্যবস্থার মোট ভরবেগ $\\sum mv$ ধ্রুব থাকে।",
+      en: "With no external force, the total momentum $\\sum mv$ of a system stays constant.",
+    },
+  }),
+  bilingual({
+    id: "q-phy-17",
+    topicId: "t-phy-accel",
+    difficulty: "medium",
+    stem: {
+      bn: "একটি গাড়ির বেগ ৪ সেকেন্ডে $10\\ \\text{m s}^{-1}$ থেকে $30\\ \\text{m s}^{-1}$ হলো। ত্বরণ কত?",
+      en: "A car speeds up from $10\\ \\text{m s}^{-1}$ to $30\\ \\text{m s}^{-1}$ in 4 seconds. What is its acceleration?",
+    },
+    options: ["$2.5\\ \\text{m s}^{-2}$", "$5\\ \\text{m s}^{-2}$", "$7.5\\ \\text{m s}^{-2}$", "$10\\ \\text{m s}^{-2}$"],
+    answer: "b",
+    explanation: {
+      bn: "$a = \\dfrac{v - u}{t} = \\dfrac{30 - 10}{4} = 5\\ \\text{m s}^{-2}$",
+      en: "$a = \\dfrac{v - u}{t} = \\dfrac{30 - 10}{4} = 5\\ \\text{m s}^{-2}$",
+    },
+  }),
+  bilingual({
+    id: "q-phy-18",
+    topicId: "t-phy-equations",
+    difficulty: "hard",
+    stem: {
+      bn: "স্থির অবস্থা থেকে $2\\ \\text{m s}^{-2}$ সমত্বরণে চললে ৫ সেকেন্ডে বস্তুটি কত দূরত্ব যাবে?",
+      en: "Starting from rest with uniform acceleration $2\\ \\text{m s}^{-2}$, how far does a body go in 5 seconds?",
+    },
+    options: ["$10\\ \\text{m}$", "$20\\ \\text{m}$", "$25\\ \\text{m}$", "$50\\ \\text{m}$"],
+    answer: "c",
+    explanation: {
+      bn: "$s = ut + \\tfrac{1}{2}at^2 = 0 + \\tfrac{1}{2} \\times 2 \\times 5^2 = 25\\ \\text{m}$",
+      en: "$s = ut + \\tfrac{1}{2}at^2 = 0 + \\tfrac{1}{2} \\times 2 \\times 5^2 = 25\\ \\text{m}$",
+    },
+  }),
+
+  // ------------------------------------------------------------ more SSC Chemistry
+  bilingual({
+    id: "q-chem-08",
+    topicId: "t-chem-atom",
+    difficulty: "easy",
+    stem: { bn: "ইলেকট্রনের আধান কেমন?", en: "What is the charge of an electron?" },
+    options: [
+      { bn: "ধনাত্মক", en: "Positive" },
+      { bn: "ঋণাত্মক", en: "Negative" },
+      { bn: "নিরপেক্ষ", en: "Neutral" },
+      { bn: "পরিবর্তনশীল", en: "It changes" },
+    ],
+    answer: "b",
+    explanation: {
+      bn: "ইলেকট্রন ঋণাত্মক, প্রোটন ধনাত্মক, নিউট্রন আধানহীন।",
+      en: "Electrons are negative, protons positive, neutrons have no charge.",
+    },
+  }),
+  bilingual({
+    id: "q-chem-09",
+    topicId: "t-chem-config",
+    difficulty: "medium",
+    stem: {
+      bn: "কার্বনের (পারমাণবিক সংখ্যা ৬) সর্ববহিঃস্থ শক্তিস্তরে কয়টি ইলেকট্রন থাকে?",
+      en: "How many electrons are in the outer shell of carbon (atomic number 6)?",
+    },
+    options: ["$2$", "$4$", "$6$", "$8$"],
+    answer: "b",
+    explanation: {
+      bn: "কার্বন: $1s^2\\,2s^2\\,2p^2$। দ্বিতীয় স্তরে $2 + 2 = 4$টি ইলেকট্রন।",
+      en: "Carbon: $1s^2\\,2s^2\\,2p^2$. The second shell has $2 + 2 = 4$ electrons.",
+    },
+  }),
+  bilingual({
+    id: "q-chem-10",
+    topicId: "t-chem-isotope",
+    difficulty: "medium",
+    stem: {
+      bn: "$^{12}_{6}\\text{C}$ ও $^{14}_{6}\\text{C}$ এর নিউট্রন সংখ্যার পার্থক্য কত?",
+      en: "What is the difference in neutron number between $^{12}_{6}\\text{C}$ and $^{14}_{6}\\text{C}$?",
+    },
+    options: ["$0$", "$1$", "$2$", "$6$"],
+    answer: "c",
+    explanation: {
+      bn: "নিউট্রন = ভরসংখ্যা − প্রোটন: $12 - 6 = 6$ এবং $14 - 6 = 8$। পার্থক্য $2$।",
+      en: "Neutrons = mass number − protons: $12 - 6 = 6$ and $14 - 6 = 8$. The difference is $2$.",
+    },
+  }),
+  bilingual({
+    id: "q-chem-11",
+    topicId: "t-chem-groups",
+    difficulty: "easy",
+    stem: { bn: "একই গ্রুপের মৌলগুলোর কোনটি একই থাকে?", en: "What is the same for elements in one group?" },
+    options: [
+      { bn: "পারমাণবিক ভর", en: "Atomic mass" },
+      { bn: "যোজ্যতা ইলেকট্রনের সংখ্যা", en: "Number of valence electrons" },
+      { bn: "নিউট্রন সংখ্যা", en: "Number of neutrons" },
+      { bn: "শক্তিস্তরের সংখ্যা", en: "Number of shells" },
+    ],
+    answer: "b",
+    explanation: {
+      bn: "একই গ্রুপের মৌলের সর্ববহিঃস্থ স্তরে সমান ইলেকট্রন থাকে, তাই ধর্মও কাছাকাছি।",
+      en: "Elements in a group have the same number of outer electrons, so they behave alike.",
+    },
+  }),
+  bilingual({
+    id: "q-chem-12",
+    topicId: "t-chem-mole",
+    difficulty: "medium",
+    stem: { bn: "$18\\ \\text{g}$ পানিতে কত মোল পানি আছে?", en: "How many moles of water are in $18\\ \\text{g}$ of water?" },
+    options: ["$0.5$", "$1$", "$2$", "$18$"],
+    answer: "b",
+    explanation: {
+      bn: "মোল = ভর ÷ আণবিক ভর $= \\dfrac{18}{18} = 1$",
+      en: "Moles = mass ÷ molar mass $= \\dfrac{18}{18} = 1$",
+    },
+  }),
+
+  // ------------------------------------------------------------ more SSC Higher Math
+  bilingual({
+    id: "q-hm-08",
+    topicId: "t-hm-polynomial",
+    difficulty: "easy",
+    stem: { bn: "$x^2 + 3x + 2$ এর উৎপাদক কোনটি?", en: "Which is the factorisation of $x^2 + 3x + 2$?" },
+    options: ["$(x+1)(x+2)$", "$(x-1)(x-2)$", "$(x+1)(x-2)$", "$(x+3)(x+2)$"],
+    answer: "a",
+    explanation: {
+      bn: "যে দুটি সংখ্যার যোগফল $3$ ও গুণফল $2$: $1$ ও $2$। তাই $(x+1)(x+2)$।",
+      en: "Two numbers that add to $3$ and multiply to $2$: $1$ and $2$. So $(x+1)(x+2)$.",
+    },
+  }),
+  bilingual({
+    id: "q-hm-09",
+    topicId: "t-hm-trig-ratio",
+    difficulty: "easy",
+    stem: { bn: "$\\tan 45^\\circ$ এর মান কত?", en: "What is $\\tan 45^\\circ$?" },
+    options: ["$0$", "$1$", "$\\sqrt{3}$", "$\\tfrac{1}{\\sqrt{3}}$"],
+    answer: "b",
+    explanation: {
+      bn: "$\\tan 45^\\circ = \\dfrac{\\sin 45^\\circ}{\\cos 45^\\circ} = 1$",
+      en: "$\\tan 45^\\circ = \\dfrac{\\sin 45^\\circ}{\\cos 45^\\circ} = 1$",
+    },
+  }),
+  bilingual({
+    id: "q-hm-10",
+    topicId: "t-hm-trig-identity",
+    difficulty: "medium",
+    stem: { bn: "$1 + \\tan^2\\theta$ এর মান কোনটি?", en: "What is $1 + \\tan^2\\theta$ equal to?" },
+    options: ["$\\sec^2\\theta$", "$\\csc^2\\theta$", "$\\cos^2\\theta$", "$\\cot^2\\theta$"],
+    answer: "a",
+    explanation: {
+      bn: "$\\sin^2\\theta + \\cos^2\\theta = 1$ কে $\\cos^2\\theta$ দিয়ে ভাগ করলে $\\tan^2\\theta + 1 = \\sec^2\\theta$।",
+      en: "Divide $\\sin^2\\theta + \\cos^2\\theta = 1$ by $\\cos^2\\theta$: $\\tan^2\\theta + 1 = \\sec^2\\theta$.",
+    },
+  }),
+  bilingual({
+    id: "q-hm-11",
+    topicId: "t-hm-index",
+    difficulty: "easy",
+    stem: { bn: "$2^3 \\times 2^2$ এর মান কোনটি?", en: "What is $2^3 \\times 2^2$?" },
+    options: ["$2^5$", "$2^6$", "$4^5$", "$2^1$"],
+    answer: "a",
+    explanation: {
+      bn: "একই ভিত্তির ঘাত যোগ হয়: $2^{3+2} = 2^5$",
+      en: "With the same base, add the powers: $2^{3+2} = 2^5$",
+    },
+  }),
+  bilingual({
+    id: "q-hm-12",
+    topicId: "t-hm-log",
+    difficulty: "easy",
+    stem: { bn: "$\\log_{10} 1000$ এর মান কত?", en: "What is $\\log_{10} 1000$?" },
+    options: ["$2$", "$3$", "$10$", "$100$"],
+    answer: "b",
+    explanation: {
+      bn: "$10^3 = 1000$, তাই $\\log_{10} 1000 = 3$।",
+      en: "$10^3 = 1000$, so $\\log_{10} 1000 = 3$.",
+    },
+  }),
+
   // Bangla only — no English version yet (exercises the no-pair case).
   single("bn", {
     id: "q-chem-07",

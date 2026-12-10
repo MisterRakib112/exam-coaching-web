@@ -1,5 +1,5 @@
 import type { Attempt } from "@/types";
-import { answerSheets, answers, attemptId } from "./answers";
+import { answerSheets, answers, attemptId, inProgress } from "./answers";
 import { exams } from "./exams";
 import { questions } from "./questions";
 
@@ -31,6 +31,18 @@ function buildAttempts(): Attempt[] {
         startedAt,
         submittedAt: addMinutes(startedAt, exam.durationMinutes - 2 - (i % 5)),
         score: scoreFor(id, exam.negativeMark),
+      });
+    });
+  }
+  for (const [examId, userIds] of Object.entries(inProgress)) {
+    const exam = exams.find((e) => e.id === examId)!;
+    userIds.forEach((userId, i) => {
+      out.push({
+        id: attemptId(examId, userId),
+        examId,
+        userId,
+        startedAt: addMinutes(exam.startsAt, 20 + i * 2),
+        score: 0,
       });
     });
   }
