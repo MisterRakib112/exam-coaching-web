@@ -112,7 +112,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - [x] **19 · Teacher home** `/teacher`: live exams with how many students
   started and submitted, upcoming exams, recent results, and the teacher's
   batches.
-- [ ] **20 · Question bank** `/teacher/questions`: search and filters
+- [x] **20 · Question bank** `/teacher/questions`: search and filters
   (subject, chapter, topic, medium, difficulty); ruled-row list with the
   stem preview.
 - [ ] **21 · Add or edit question** `/teacher/questions/new` and
@@ -220,3 +220,5 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 19: The teacher menu is now Home, Exams, Question bank, Classes and Announcements, to match tasks 19–26. The old "Batches" and "Results" placeholders were removed: batches are listed on the teacher home, and results are inside each exam's analysis. The admin menu is Home, People, Batches and Syllabus (tasks 27–30).
 - 19: A teacher sees the exams and batches they teach (User.batchIds). The teacher home's primary button is Create exam. Live exams show started and submitted counts out of the batch size; finished exams show the batch average.
 - 19: Teacher data lives in lib/data/teacher.ts: exam stats, exam analysis, question create/edit/import with checks, exam builder publish, announcements, live classes and recordings.
+- 20: Question bank search and filters run in the browser over the whole bank (83 questions). Search matches words in the question or its subject/chapter/topic. Picking a subject resets chapter and topic. Each row shows medium, difficulty, marks and whether both languages exist, and opens the edit page.
+- 20: Teacher and admin screens use the polite Bangla form (আপনি: করুন, দেখুন). Student screens use the friendly form (তুমি: করো, দেখো), as coaching centres usually do.
