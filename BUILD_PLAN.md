@@ -61,7 +61,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - [x] **06 · Exam intro** `/student/exams/[examId]`: rules, number of
   questions, duration, negative marking, and one "Start exam" button
   (only active while the exam is live).
-- [ ] **07 · Exam screen** `/student/exams/[examId]/take`: one question at a
+- [x] **07 · Exam screen** `/student/exams/[examId]/take`: one question at a
   time with Previous and Next; a question grid showing answered, skipped
   and marked-for-review; a timer that turns red (`text-live`) in the last
   minute; every answer saved at once to local storage with a small "Saved"
@@ -187,3 +187,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 05: The exam list opens on Live when an exam is live, otherwise on Upcoming. Past is newest first. Every row opens the exam page (task 06), which shows Start exam, Continue exam or See result.
 - 06: With Cache Components, parts that read the URL (tab bar, sidebar links, language switch) must sit inside <Suspense> on pages like /exams/[examId]. They now show a plain version first (components/shell/nav-lists.tsx), then the version with the current page highlighted (nav-active.tsx).
 - 06: The exam page's Start exam button is greyed out (disabled) unless the exam is live, with a note saying when it opens or that it has ended. After submitting, the button becomes See result, with See merit list below it.
+- 07: The exam screen runs only in the browser because it reads localStorage. Answers, marks, the current question and the start time are saved on every change under exam:<userId>:<examId>. The timer counts from when the student first opened the exam on that device, not from the exam's start time.
+- 07: On the exam screen the tab bar is hidden and a Previous / Next bar takes its place. On the last question Next becomes Submit, the only primary button; Submit is also in the All questions grid. A confirm dialog comes first. At zero the answers are submitted without asking.
+- 07: Submitting calls a Server Action (lib/actions/exam.ts) that marks the paper through lib/api.ts and goes to the result page. Opening the exam also calls startExam(), so teachers can count students who have started.
+- 07: Option letters follow the question's language (ক খ গ ঘ for Bangla papers, A B C D for English ones). The paper stays in the batch's medium even when the interface is in English, and lang=bn/en is set on the question for screen readers.
