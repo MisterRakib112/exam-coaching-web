@@ -119,7 +119,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
   `/teacher/questions/[id]/edit`: medium, topic (required), stem, four
   options, correct option, explanation, difficulty and marks, with a live
   KaTeX preview. Optional link to the other-language version (`pairId`).
-- [ ] **22 · Import questions** `/teacher/questions/import`: download a CSV
+- [x] **22 · Import questions** `/teacher/questions/import`: download a CSV
   template, upload a CSV, see a preview table with errors marked per row
   (missing topic, no correct option), and import only the valid rows.
 - [ ] **23 · Exam builder** `/teacher/exams/new`: details (title, batch,
@@ -225,3 +225,5 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 21: The add/edit question form previews the question, options (correct one ticked) and explanation live with KaTeX, exactly as students see them. It is checked on the server (lib/data/teacher.ts validateQuestion) and errors show per field with a summary that gets focus.
 - 21: Linking the other-language version (pairId) only offers questions in the other medium, on the same topic, that do not already have a partner in this medium. A new pair id is made from the partner's id when it had none.
 - 21: After any write, Server Actions call afterWrite() (revalidatePath("/[lang]", "layout")), so pages kept from earlier visits refetch and never show old mock data. Practice refreshes only when a set finishes, so a set never reshuffles mid-way.
+- 22: CSV import is read in the browser (lib/csv.ts handles quotes, commas and new lines inside fields). Each row is checked and its problems are listed. Only ready rows are sent, and the server checks them again (validateQuestion) before saving. Correct may be a–d or ক–ঘ; blank marks mean 1; blank difficulty means medium.
+- 22: The template download includes a UTF-8 BOM so Excel shows Bangla correctly, plus one Bangla and one English example row. A list of topic ids is on the page. The file picker uses our own translated button, because the browser's "Choose file" text is not translated.
