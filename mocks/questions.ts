@@ -1,41 +1,60 @@
-import type { Difficulty, LocalizedText, Question } from "@/types";
+import type { Difficulty, Language, Question } from "@/types";
 
 /*
- * MCQ bank. Text may contain inline KaTeX between `$…$`.
- * Option ids are "a"–"d" and are unique within their question.
+ * MCQ bank. Every Question is in ONE language; text may contain inline
+ * KaTeX between `$…$`. Option ids are "a"–"d".
+ *
+ * Authoring helpers:
+ *   bilingual() — writes a bn/en pair side by side and emits two
+ *                 Questions, "<id>-bn" and "<id>-en", sharing a pairId.
+ *   single()    — emits one Question with no translation.
  */
 
-type Text = LocalizedText | string;
-const lt = (t: Text): LocalizedText => (typeof t === "string" ? { bn: t, en: t } : t);
+/** Authoring only: a plain string is the same in both languages (e.g. pure LaTeX). */
+type Text = string | Record<Language, string>;
+const pick = (t: Text, lang: Language) => (typeof t === "string" ? t : t[lang]);
 
 const OPTION_IDS = ["a", "b", "c", "d"] as const;
 type OptionId = (typeof OPTION_IDS)[number];
 
-function mcq(q: {
+interface Draft<T> {
   id: string;
   topicId: string;
   difficulty: Difficulty;
   marks?: number;
-  stem: Text;
-  options: [Text, Text, Text, Text];
+  stem: T;
+  options: [T, T, T, T];
   answer: OptionId;
-  explanation: Text;
-}): Question {
+  explanation: T;
+}
+
+function build(q: Draft<Text>, language: Language, id: string, pairId?: string): Question {
   return {
-    id: q.id,
+    id,
+    language,
+    ...(pairId ? { pairId } : {}),
     topicId: q.topicId,
     difficulty: q.difficulty,
     marks: q.marks ?? 1,
-    stem: lt(q.stem),
-    options: q.options.map((text, i) => ({ id: OPTION_IDS[i], text: lt(text) })),
+    stem: pick(q.stem, language),
+    options: q.options.map((text, i) => ({ id: OPTION_IDS[i], text: pick(text, language) })),
     correctOptionId: q.answer,
-    explanation: lt(q.explanation),
+    explanation: pick(q.explanation, language),
   };
+}
+
+function bilingual(q: Draft<Text>): Question[] {
+  const pairId = `pair-${q.id.replace(/^q-/, "")}`;
+  return [build(q, "bn", `${q.id}-bn`, pairId), build(q, "en", `${q.id}-en`, pairId)];
+}
+
+function single(language: Language, q: Draft<string>): Question[] {
+  return [build(q, language, `${q.id}-${language}`)];
 }
 
 export const questions: Question[] = [
   // ------------------------------------------------------------ SSC Physics
-  mcq({
+  bilingual({
     id: "q-phy-01",
     topicId: "t-phy-speed",
     difficulty: "easy",
@@ -55,7 +74,7 @@ export const questions: Question[] = [
       en: "Average speed $v = \\dfrac{s}{t} = \\dfrac{120}{2} = 60$ km/h.",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-phy-02",
     topicId: "t-phy-speed",
     difficulty: "easy",
@@ -72,7 +91,7 @@ export const questions: Question[] = [
       en: "Velocity has both magnitude and direction, so it is a vector. Speed, distance and mass have magnitude only.",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-phy-03",
     topicId: "t-phy-accel",
     difficulty: "medium",
@@ -92,7 +111,7 @@ export const questions: Question[] = [
       en: "$a = \\dfrac{v - u}{t} = \\dfrac{20 - 0}{5} = 4\\ \\text{m s}^{-2}$",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-phy-04",
     topicId: "t-phy-accel",
     difficulty: "easy",
@@ -104,7 +123,7 @@ export const questions: Question[] = [
       en: "Acceleration = change in velocity ÷ time, so the unit is $\\text{m s}^{-1} \\div \\text{s} = \\text{m s}^{-2}$.",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-phy-05",
     topicId: "t-phy-equations",
     difficulty: "easy",
@@ -121,7 +140,7 @@ export const questions: Question[] = [
       en: "$u$ = initial velocity, $v$ = final velocity, $a$ = acceleration, $t$ = time.",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-phy-06",
     topicId: "t-phy-equations",
     difficulty: "medium",
@@ -141,7 +160,7 @@ export const questions: Question[] = [
       en: "$v = u + at = 10 + 2 \\times 5 = 20\\ \\text{m s}^{-1}$",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-phy-07",
     topicId: "t-phy-newton",
     difficulty: "medium",
@@ -161,7 +180,7 @@ export const questions: Question[] = [
       en: "Newton's second law: $F = ma \\Rightarrow a = \\dfrac{F}{m} = \\dfrac{20}{5} = 4\\ \\text{m s}^{-2}$",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-phy-08",
     topicId: "t-phy-momentum",
     difficulty: "easy",
@@ -181,7 +200,7 @@ export const questions: Question[] = [
       en: "$p = mv = 2 \\times 3 = 6\\ \\text{kg m s}^{-1}$",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-phy-09",
     topicId: "t-phy-work",
     difficulty: "easy",
@@ -196,7 +215,7 @@ export const questions: Question[] = [
       en: "$W = Fs = 10 \\times 5 = 50\\ \\text{J}$",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-phy-10",
     topicId: "t-phy-energy",
     difficulty: "easy",
@@ -211,7 +230,7 @@ export const questions: Question[] = [
       en: "Kinetic energy $E_k = \\tfrac{1}{2}mv^2$. $mgh$ is potential energy.",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-phy-11",
     topicId: "t-phy-energy",
     difficulty: "medium",
@@ -226,7 +245,7 @@ export const questions: Question[] = [
       en: "$E_p = mgh = 5 \\times 9.8 \\times 2 = 98\\ \\text{J}$",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-phy-12",
     topicId: "t-phy-power",
     difficulty: "easy",
@@ -245,7 +264,7 @@ export const questions: Question[] = [
   }),
 
   // ------------------------------------------------------------ SSC Higher Math
-  mcq({
+  bilingual({
     id: "q-hm-01",
     topicId: "t-hm-polynomial",
     difficulty: "easy",
@@ -257,7 +276,7 @@ export const questions: Question[] = [
       en: "The highest power of $x$ is $3$, so the degree is $3$.",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-hm-02",
     topicId: "t-hm-factor",
     difficulty: "easy",
@@ -269,7 +288,7 @@ export const questions: Question[] = [
       en: "$P(2) = 4 - 10 + 6 = 0$, so $(x - 2)$ is a factor of $P(x)$.",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-hm-03",
     topicId: "t-hm-factor",
     difficulty: "medium",
@@ -281,7 +300,7 @@ export const questions: Question[] = [
       en: "Factor theorem: we need $P(1) = 0$. $1^2 - 1 = 0$, so $x^2 - 1$.",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-hm-04",
     topicId: "t-hm-trig-ratio",
     difficulty: "easy",
@@ -290,7 +309,7 @@ export const questions: Question[] = [
     answer: "b",
     explanation: { bn: "$\\sin 30^\\circ = \\tfrac{1}{2}$", en: "$\\sin 30^\\circ = \\tfrac{1}{2}$" },
   }),
-  mcq({
+  bilingual({
     id: "q-hm-05",
     topicId: "t-hm-trig-identity",
     difficulty: "easy",
@@ -302,7 +321,7 @@ export const questions: Question[] = [
       en: "This is the basic identity: $\\sin^2\\theta + \\cos^2\\theta = 1$ for every $\\theta$.",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-hm-06",
     topicId: "t-hm-index",
     difficulty: "easy",
@@ -314,7 +333,7 @@ export const questions: Question[] = [
       en: "$a^0 = \\dfrac{a^n}{a^n} = 1$ when $a \\neq 0$.",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-hm-07",
     topicId: "t-hm-log",
     difficulty: "medium",
@@ -328,7 +347,7 @@ export const questions: Question[] = [
   }),
 
   // ------------------------------------------------------------ SSC Chemistry
-  mcq({
+  bilingual({
     id: "q-chem-01",
     topicId: "t-chem-atom",
     difficulty: "easy",
@@ -345,7 +364,7 @@ export const questions: Question[] = [
       en: "The nucleus holds protons and neutrons; electrons move around it.",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-chem-02",
     topicId: "t-chem-config",
     difficulty: "medium",
@@ -365,7 +384,7 @@ export const questions: Question[] = [
       en: "11 electrons: $2 + 2 + 6 + 1$. A $2p$ subshell holds at most 6 electrons.",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-chem-03",
     topicId: "t-chem-isotope",
     difficulty: "easy",
@@ -382,7 +401,7 @@ export const questions: Question[] = [
       en: "Isotopes have the same number of protons but different numbers of neutrons, so different mass numbers.",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-chem-04",
     topicId: "t-chem-groups",
     difficulty: "easy",
@@ -399,7 +418,7 @@ export const questions: Question[] = [
       en: "The modern periodic table has 18 groups and 7 periods.",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-chem-05",
     topicId: "t-chem-families",
     difficulty: "easy",
@@ -416,7 +435,7 @@ export const questions: Question[] = [
       en: "Argon is in group 18; its outer shell is full, so it is unreactive.",
     },
   }),
-  mcq({
+  bilingual({
     id: "q-chem-06",
     topicId: "t-chem-mole",
     difficulty: "easy",
@@ -433,16 +452,14 @@ export const questions: Question[] = [
       en: "Avogadro's number $N_A = 6.022 \\times 10^{23}$.",
     },
   }),
-  mcq({
+  // Bangla only — no English version yet (exercises the no-pair case).
+  single("bn", {
     id: "q-chem-07",
     topicId: "t-chem-molar-mass",
     difficulty: "easy",
-    stem: { bn: "$\\text{H}_2\\text{O}$ এর আণবিক ভর কত?", en: "What is the molecular mass of $\\text{H}_2\\text{O}$?" },
+    stem: "$\\text{H}_2\\text{O}$ এর আণবিক ভর কত?",
     options: ["$16$", "$17$", "$18$", "$20$"],
     answer: "c",
-    explanation: {
-      bn: "$2 \\times 1 + 16 = 18$",
-      en: "$2 \\times 1 + 16 = 18$",
-    },
+    explanation: "হাইড্রোজেনের পারমাণবিক ভর ১, অক্সিজেনের ১৬। তাই $2 \\times 1 + 16 = 18$।",
   }),
-];
+].flat();

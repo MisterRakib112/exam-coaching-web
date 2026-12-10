@@ -1,5 +1,10 @@
-/** Any text shown to users in both languages. */
-export type LocalizedText = { bn: string; en: string };
+export type Language = "bn" | "en";
+
+/**
+ * App labels and syllabus names (subject, chapter, topic), which always
+ * exist in both languages. Question content does NOT use this.
+ */
+export type LocalizedText = Record<Language, string>;
 
 /** ISO 8601 date-time string, e.g. "2026-12-11T10:00:00+06:00". */
 export type ISODateTime = string;
@@ -55,20 +60,29 @@ export interface Topic {
 export type Difficulty = "easy" | "medium" | "hard";
 
 export interface QuestionOption {
+  /** Unique within the question, and the same across a bn/en pair. */
   id: string;
   /** May contain inline KaTeX between `$…$`. */
-  text: LocalizedText;
+  text: string;
 }
 
+/**
+ * A question is written in ONE language. A Bangla and an English version
+ * of the same question share a `pairId` (and topic, options order,
+ * correct option and marks).
+ */
 export interface Question {
   id: string;
+  language: Language;
+  /** Shared by the bn and en versions of the same question; absent if there is only one. */
+  pairId?: string;
   topicId: string;
   /** May contain inline KaTeX between `$…$`. */
-  stem: LocalizedText;
+  stem: string;
   options: QuestionOption[];
   correctOptionId: string;
   /** May contain inline KaTeX between `$…$`. */
-  explanation: LocalizedText;
+  explanation: string;
   difficulty: Difficulty;
   marks: number;
 }

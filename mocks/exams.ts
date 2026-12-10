@@ -1,13 +1,15 @@
 import type { Exam } from "@/types";
 
 // Relative to MOCK_NOW (2026-12-11 10:30 Dhaka): two finished, one live, one upcoming.
+// questionIds point at the Bangla versions; api.ts can swap in the English
+// version of each question through its pairId.
 export const exams: Exam[] = [
   {
     id: "e-phy-01",
     title: { bn: "পদার্থবিজ্ঞান সাপ্তাহিক পরীক্ষা ১ — গতি ও বল", en: "Physics Weekly Test 1 — Motion and Force" },
     batchId: "b-ssc-2027",
     subjectId: "sub-ssc-phy",
-    questionIds: ["q-phy-01", "q-phy-02", "q-phy-03", "q-phy-04", "q-phy-05", "q-phy-06", "q-phy-07", "q-phy-08"],
+    questionIds: ["q-phy-01-bn", "q-phy-02-bn", "q-phy-03-bn", "q-phy-04-bn", "q-phy-05-bn", "q-phy-06-bn", "q-phy-07-bn", "q-phy-08-bn"],
     durationMinutes: 20,
     totalMarks: 8,
     negativeMark: 0.25,
@@ -19,7 +21,7 @@ export const exams: Exam[] = [
     title: { bn: "উচ্চতর গণিত মডেল টেস্ট ১", en: "Higher Math Model Test 1" },
     batchId: "b-ssc-2027",
     subjectId: "sub-ssc-hmath",
-    questionIds: ["q-hm-01", "q-hm-02", "q-hm-03", "q-hm-04", "q-hm-05", "q-hm-06", "q-hm-07"],
+    questionIds: ["q-hm-01-bn", "q-hm-02-bn", "q-hm-03-bn", "q-hm-04-bn", "q-hm-05-bn", "q-hm-06-bn", "q-hm-07-bn"],
     durationMinutes: 15,
     totalMarks: 7,
     negativeMark: 0,
@@ -31,7 +33,7 @@ export const exams: Exam[] = [
     title: { bn: "রসায়ন লাইভ পরীক্ষা — পদার্থের গঠন ও মোল", en: "Chemistry Live Test — Matter and the Mole" },
     batchId: "b-ssc-2027",
     subjectId: "sub-ssc-chem",
-    questionIds: ["q-chem-01", "q-chem-02", "q-chem-03", "q-chem-04", "q-chem-05", "q-chem-06", "q-chem-07"],
+    questionIds: ["q-chem-01-bn", "q-chem-02-bn", "q-chem-03-bn", "q-chem-04-bn", "q-chem-05-bn", "q-chem-06-bn", "q-chem-07-bn"],
     durationMinutes: 15,
     totalMarks: 7,
     negativeMark: 0.25,
@@ -43,7 +45,7 @@ export const exams: Exam[] = [
     title: { bn: "পদার্থবিজ্ঞান সাপ্তাহিক পরীক্ষা ২ — কাজ, ক্ষমতা ও শক্তি", en: "Physics Weekly Test 2 — Work, Power and Energy" },
     batchId: "b-ssc-2027",
     subjectId: "sub-ssc-phy",
-    questionIds: ["q-phy-09", "q-phy-10", "q-phy-11", "q-phy-12"],
+    questionIds: ["q-phy-09-bn", "q-phy-10-bn", "q-phy-11-bn", "q-phy-12-bn"],
     durationMinutes: 10,
     totalMarks: 4,
     negativeMark: 0,

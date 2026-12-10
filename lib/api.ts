@@ -13,6 +13,7 @@ import type {
   ExamStatus,
   ExamWithStatus,
   Exam,
+  Language,
   MeritRow,
   Question,
   Role,
@@ -111,28 +112,65 @@ export async function getExam(id: string): Promise<ExamWithStatus | null> {
   return exam ? withStatus(exam) : null;
 }
 
-/** For the exam screen: questions in exam order, WITHOUT answers or explanations. */
-export async function getExamQuestions(examId: string): Promise<ExamQuestion[]> {
-  return (await getResultQuestions(examId)).map(({ id, topicId, stem, options, difficulty, marks }) => ({
-    id,
-    topicId,
-    stem,
-    options,
-    difficulty,
-    marks,
+/**
+ * The version of `question` in `language`, found through its pairId.
+ * Falls back to the question itself when no such version exists.
+ */
+function inLanguage(question: Question, language?: Language): Question {
+  if (!language || question.language === language || !question.pairId) return question;
+  return (
+    db.questions.find((q) => q.pairId === question.pairId && q.language === language) ?? question
+  );
+}
+
+/**
+ * For the exam screen: questions in exam order, WITHOUT answers or
+ * explanations. With `language`, each question is swapped for its
+ * version in that language where one exists (see `getResultQuestions`).
+ */
+export async function getExamQuestions(examId: string, language?: Language): Promise<ExamQuestion[]> {
+  return (await getResultQuestions(examId, language)).map((q) => ({
+    id: q.id,
+    language: q.language,
+    ...(q.pairId ? { pairId: q.pairId } : {}),
+    topicId: q.topicId,
+    stem: q.stem,
+    options: q.options,
+    difficulty: q.difficulty,
+    marks: q.marks,
   }));
 }
 
-/** For result/review screens only: full questions with answers and explanations. */
-export async function getResultQuestions(examId: string): Promise<Question[]> {
+/**
+ * For result/review screens only: full questions with answers and
+ * explanations, in exam order.
+ *
+ * With `language`, a question with a version in that language is swapped
+ * for it; questions with no such version stay in their own language.
+ * Answer.questionId is the version the student actually answered, so when
+ * the language differs, match answers to questions by `pairId`.
+ */
+export async function getResultQuestions(examId: string, language?: Language): Promise<Question[]> {
   const exam = db.exams.find((e) => e.id === examId);
   if (!exam) return [];
-  return copy(exam.questionIds.map((id) => db.questions.find((q) => q.id === id)!));
+  return copy(
+    exam.questionIds.map((id) => inLanguage(db.questions.find((q) => q.id === id)!, language)),
+  );
 }
 
-/** Questions for a topic, for practice. */
-export async function getTopicQuestions(topicId: string): Promise<Question[]> {
-  return copy(db.questions.filter((q) => q.topicId === topicId));
+/** Questions for a topic, for practice. With `language`, only those written in it. */
+export async function getTopicQuestions(topicId: string, language?: Language): Promise<Question[]> {
+  return copy(
+    db.questions.filter((q) => q.topicId === topicId && (!language || q.language === language)),
+  );
+}
+
+/** Every language version of a question (itself plus anything sharing its pairId). */
+export async function getQuestionVersions(questionId: string): Promise<Question[]> {
+  const question = db.questions.find((q) => q.id === questionId);
+  if (!question) return [];
+  if (!question.pairId) return copy([question]);
+  return copy(db.questions.filter((q) => q.pairId === question.pairId));
 }
 
 // ---------------------------------------------------------------- attempts & answers
