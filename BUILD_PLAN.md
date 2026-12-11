@@ -159,7 +159,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - [x] **33 · Final check**: visit every page at 360px and at desktop width,
   in both languages, as all three roles; fix layout, contrast and focus
   problems; make sure every button label matches what happens.
-- [ ] **34 · Build report**: write `BUILD_REPORT.md` with a list of every
+- [x] **34 · Build report**: write `BUILD_REPORT.md` with a list of every
   page and its URL, the demo login details, how to run the app, the
   decisions made, and anything not finished.
 
@@ -252,3 +252,4 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 33: Final check method: a browser script loaded every page (17 student, 11 teacher, 8 admin, login) in a hidden frame at 360px and 1280px, in /bn and /en (156 page checks). It looked for sideways overflow, more than one visible primary button, tap targets under 44px, and English words left on Bangla pages. Logged in as each role. No overflow, double primaries or small targets were found.
 - 33: Fixes from the check: the results/admin line chart is capped at max-w-xl so it is not oversized on desktop; the big "404" number went from 40% to 60% ink (it was below 3:1); teacher-written text (announcements) and the syllabus's second-language names now carry lang="bn"/"en"; a "Skip to main content" link (first Tab press) jumps past the header and sidebar.
 - 33: Contrast was measured for every colour pair used: all text pairs are 4.5:1 or more (white on teal 7.5, ink on yellow 12.4, red timer on paper 4.6); decorative 60% icons are 4.2:1, above the 3:1 needed for non-text. Keyboard focus shows a 2px teal outline. Button labels match their actions (Start exam starts, Go to exam opens the exam page, See result, Save, Publish exam…).
+- 34: BUILD_REPORT.md lists every page and URL by role, the demo logins, how to run the app, a short tour of what to open first, the main decisions (the full list stays here), and what is not finished or works only as a demo.
