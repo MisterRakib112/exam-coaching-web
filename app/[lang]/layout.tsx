@@ -5,6 +5,7 @@ import { getDictionary, hasLocale, locales } from "@/i18n";
 import "katex/dist/katex.min.css";
 import "../globals.css";
 import { ToastProvider } from "@/components/ui/toast";
+import { OfflineSupport } from "@/components/shell/offline-support";
 
 // UI font → Tailwind `font-sans` (the default).
 const notoSansBengali = Noto_Sans_Bengali({
@@ -21,7 +22,7 @@ const tiroBangla = Tiro_Bangla({
 });
 
 // viewport-fit=cover lets the student tab bar sit above the iPhone home indicator.
-export const viewport: Viewport = { viewportFit: "cover", themeColor: "#f6f7f9" };
+export const viewport: Viewport = { viewportFit: "cover", themeColor: "#0f5e63" };
 
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -33,7 +34,12 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = getDictionary(lang);
-  return { title: t.app.name, description: t.app.tagline };
+  return {
+    title: t.app.name,
+    description: t.app.tagline,
+    applicationName: t.app.name,
+    appleWebApp: { capable: true, title: t.app.name, statusBarStyle: "default" },
+  };
 }
 
 export default async function RootLayout({
@@ -42,6 +48,7 @@ export default async function RootLayout({
 }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
+  const t = getDictionary(lang);
 
   return (
     <html
@@ -49,6 +56,7 @@ export default async function RootLayout({
       className={`${notoSansBengali.variable} ${tiroBangla.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        <OfflineSupport title={t.common.offlineTitle} message={t.common.offlineMessage} />
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>

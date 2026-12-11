@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5e63">
+<title>অফলাইন · Offline</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #f6f7f9; color: #1e2230; font-family: "Noto Sans Bengali", "Nirmala UI", "Vrinda", system-ui, sans-serif; line-height: 1.6; }
+  header { border-bottom: 1px solid #dadfe8; padding: 0 16px; height: 56px; display: flex; align-items: center; font-size: 18px; }
+  main { max-width: 36rem; margin: 0 auto; padding: 24px 16px 48px; }
+  section { border-top: 2px solid #1e2230; padding-top: 12px; margin-top: 24px; }
+  section + section { border-top-width: 1px; border-top-color: #dadfe8; }
+  h1, h2 { font-size: 22px; margin: 0 0 8px; }
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  button { margin-top: 12px; min-height: 48px; padding: 0 20px; border: 0; background: #0f5e63; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #0f5e63; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header>পরীক্ষা কোচিং · Exam Coaching</header>
+<main>
+  <section lang="bn">
+    <h1>তুমি এখন অফলাইনে</h1>
+    <p>ইন্টারনেট সংযোগ নেই, তাই এই পেজটি খোলা গেল না।</p>
+    <p><strong>যা এখনো কাজ করে:</strong></p>
+    <ul>
+      <li>যে পরীক্ষা আগেই খুলেছ, তার উত্তর এই ডিভাইসে সেভ থাকে, আর সময়ও চলতে থাকে। পরীক্ষার ট্যাবটি খোলা রাখো।</li>
+      <li>সংযোগ ফিরলে জমা দাও। সময় শেষ হলে সংযোগ ফেরার পর উত্তর জমা হবে।</li>
+    </ul>
+    <p><strong>যা ইন্টারনেট ছাড়া চলে না:</strong> ফলাফল, অনুশীলন, নতুন পেজ খোলা ও লগ ইন।</p>
+    <button type="button" onclick="location.reload()">আবার চেষ্টা করো</button>
+  </section>
+  <section lang="en">
+    <h2>You are offline</h2>
+    <p>There is no internet connection, so this page could not open.</p>
+    <p><strong>What still works:</strong></p>
+    <ul>
+      <li>In an exam you already opened, your answers stay saved on this device and the timer keeps running. Keep the exam tab open.</li>
+      <li>Submit when you are back online. If time runs out, your answers are submitted once the connection returns.</li>
+    </ul>
+    <p><strong>What needs the internet:</strong> results, practice, opening new pages and logging in.</p>
+    <button type="button" onclick="location.reload()">Try again</button>
+  </section>
+</main>
+</body>
+</html>

@@ -37,6 +37,8 @@ export const bn: Dictionary = {
     tryAgain: "আবার চেষ্টা করো",
     goHome: "হোমে যাও",
     chooseFile: "ফাইল বেছে নিন",
+    offlineTitle: "তুমি এখন অফলাইনে।",
+    offlineMessage: "আগে খোলা পরীক্ষার উত্তর এই ডিভাইসে সেভ থাকবে। ইন্টারনেট ফিরলে জমা দাও।",
     noFile: "কোনো ফাইল বাছা হয়নি",
   },
   auth: {

@@ -42,6 +42,8 @@ export const en = {
     tryAgain: "Try again",
     goHome: "Go to home",
     chooseFile: "Choose file",
+    offlineTitle: "You are offline.",
+    offlineMessage: "Answers in an exam you already opened stay saved on this device. Submit when the internet is back.",
     noFile: "No file chosen",
   },
   auth: {

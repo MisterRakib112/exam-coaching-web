@@ -154,7 +154,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 
 - [x] **31 · Not-found and error pages** in both languages, with a way back
   home.
-- [ ] **32 · Installable app (PWA)**: web manifest, app icons, theme colour,
+- [x] **32 · Installable app (PWA)**: web manifest, app icons, theme colour,
   and an offline page that says what still works.
 - [ ] **33 · Final check**: visit every page at 360px and at desktop width,
   in both languages, as all three roles; fix layout, contrast and focus
@@ -246,3 +246,6 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 30: Moving a chapter swaps its book number with its neighbour; moving a topic swaps it with its neighbour in the list. Both names are shown (the other language under the current one) so admins can check translations. Deleting is left out on purpose: questions, exams and answers point to topics.
 - 31: URLs that match no route get app/global-not-found.tsx (experimental.globalNotFound is on, because our root layout is app/[lang]). It cannot know the intended language, so it shows Bangla and English together, each with its own Go to home link.
 - 31: Errors and notFound() inside the student, teacher and admin areas use error.tsx / not-found.tsx files in each role folder, so the header, bell and tab bar or sidebar stay on screen. Error pages offer Try again (retry) and Go to home. /bn or /en then sends each person to their own home. Tested with a temporary page that throws, removed before committing.
+- 32: PWA: app/manifest.ts (Bangla name, start /bn, standalone, teal theme #0F5E63, paper background), icons made by scripts/make-icons.mjs with no extra packages (a teal square with a merit-list card and one yellow row), including a maskable icon, apple-icon and favicon.
+- 32: Offline: public/sw.js caches public/offline.html and shows it when a page cannot load. The offline page is in both languages and says what still works (answers in an already-open exam stay saved on the device) and what needs internet. Inside the app, a "You are offline" banner (online/offline events) says the same.
+- 32: The service worker could not be registered inside the desktop app's built-in browser pane, which reports a fetch error even though /sw.js is served correctly (200, JavaScript). It should be checked once in a normal browser such as Chrome. The manifest, icons, offline page and banner were checked.
