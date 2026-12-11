@@ -747,6 +747,25 @@ export const en = {
     notFound: "Batch not found",
     notFoundMessage: "This batch does not exist. Go back to the list.",
   },
+  syllabusAdmin: {
+    intro: "Subjects, chapters and topics in book order. The question bank, practice and exams all use this tree.",
+    addSubject: "Add subject",
+    addChapter: "Add chapter",
+    addTopic: "Add topic",
+    nameBn: "Name in Bangla",
+    nameEn: "Name in English",
+    level: "Level",
+    add: "Add",
+    rename: "Rename",
+    renameItem: "Rename {name}",
+    moveUp: "Move {name} up",
+    moveDown: "Move {name} down",
+    saved: "Saved",
+    failed: "Could not save. Write a name in at least one language.",
+    counts: "Chapters: {chapters} · Topics: {topics}",
+    noChapters: "No chapters yet. Add the first one below.",
+    noTopics: "No topics yet.",
+  },
 };
 
 type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };

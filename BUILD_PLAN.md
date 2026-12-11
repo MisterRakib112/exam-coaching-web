@@ -147,7 +147,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
   add and edit forms.
 - [x] **29 · Batches** `/admin/batches`: create a batch (name, level,
   medium, year), enrol students, assign teachers.
-- [ ] **30 · Syllabus** `/admin/syllabus`: subject, chapter and topic tree
+- [x] **30 · Syllabus** `/admin/syllabus`: subject, chapter and topic tree
   with add, rename and reorder.
 
 ## Part E: finish
@@ -242,3 +242,5 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 28: Phone clean-up moved to lib/phone.ts so login and the admin form share it.
 - 29: Create batch asks for names, level (SSC/HSC), medium, exam year and the level's subjects, then opens the new batch's page. Medium is chosen once at creation, because existing exam papers depend on it.
 - 29: On a batch's page the admin ticks teachers and students and presses Save members. A student belongs to one batch, so ticking moves them from their old batch (the row says which), and unticking leaves them with no batch. Teachers can be in many batches. Count lines read "Students: 30 · Teachers: 2" so they work for any number.
+- 30: The syllabus is one tree page: each subject is a fold-out section (all open when there are 2 or fewer). Chapters (numbered in book order) and topics have Rename and Move up/down buttons of 44px; "Add topic", "Add chapter" and "Add subject" open small two-language name forms. Every change saves at once with a toast.
+- 30: Moving a chapter swaps its book number with its neighbour; moving a topic swaps it with its neighbour in the list. Both names are shown (the other language under the current one) so admins can check translations. Deleting is left out on purpose: questions, exams and answers point to topics.
