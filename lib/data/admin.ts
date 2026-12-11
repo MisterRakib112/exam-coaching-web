@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { Batch, Chapter, Language, Level, LocalizedText, Role, Subject, Topic, User } from "@/types";
+import { BD_MOBILE } from "@/lib/phone";
 import { copy, db, newId, percent, statusOf } from "./shared";
 
 // ---------------------------------------------------------------- overview
@@ -100,7 +101,6 @@ export interface PersonInput {
 
 export type PersonError = "role" | "name" | "phone" | "phoneTaken" | "roll" | "rollTaken" | "batch";
 
-const BD_MOBILE = /^01[3-9]\d{8}$/;
 
 export function validatePerson(input: PersonInput, editingId?: string): PersonError[] {
   const errors: PersonError[] = [];

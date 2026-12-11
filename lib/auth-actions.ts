@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { defaultLocale, hasLocale } from "@/i18n/config";
 import { login as checkLogin } from "@/lib/api";
+import { BD_MOBILE, normalisePhone } from "@/lib/phone";
 import { encodeSession, SESSION_COOKIE, SESSION_MAX_AGE } from "./session-cookie";
 
 export type LoginError = "invalidPhone" | "passwordRequired" | "wrongCredentials";
@@ -15,20 +16,6 @@ export interface LoginState {
   phone?: string;
 }
 
-/**
- * Accepts Bangla digits, spaces, dashes and a +880 / 880 prefix.
- * "+৮৮০ ১৭১১-০০০০০১" → "01711000001".
- */
-function normalisePhone(raw: string): string {
-  let phone = raw
-    .replace(/[০-৯]/g, (d) => String(d.charCodeAt(0) - 0x09e6))
-    .replace(/[\s-]/g, "");
-  if (phone.startsWith("+880")) phone = "0" + phone.slice(4);
-  else if (phone.startsWith("880")) phone = "0" + phone.slice(3);
-  return phone;
-}
-
-const BD_MOBILE = /^01[3-9]\d{8}$/;
 
 /** MOCK login. On success sets the session cookie and goes to the role's home. */
 export async function login(

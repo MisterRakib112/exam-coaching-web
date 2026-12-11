@@ -143,7 +143,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - [x] **27 · Admin overview** `/admin`: exam participation per batch,
   average marks over time (simple SVG chart), and students at risk (missed
   two exams in a row, or marks falling across three exams).
-- [ ] **28 · People** `/admin/people`: students and teachers with search;
+- [x] **28 · People** `/admin/people`: students and teachers with search;
   add and edit forms.
 - [ ] **29 · Batches** `/admin/batches`: create a batch (name, level,
   medium, year), enrol students, assign teachers.
@@ -237,3 +237,6 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 26: New live classes and recordings show at once on the students' Classes page for that batch. Recording titles are stored once, in the language the teacher typed, like announcements.
 - 27: Admin overview: participation = exam seats taken / (finished exams × students) per batch. Average marks are one small SVG chart per batch (never two batches on one axis), with teal points (yellow is only for "you") and a table of the same numbers. At risk = missed two finished exams in a row, or strictly falling percentages across the last three exams taken.
 - 27: Admin data lives in lib/data/admin.ts. It already has the functions for tasks 28–30 (people, batches, syllabus); their pages are not built yet.
+- 28: People has Students and Teachers tabs sharing one search box, which matches both names, roll and phone (in either digit script). Rows open the edit form. Add person is the primary button.
+- 28: Person form: role is chosen only when adding (not changed later). Phone (and roll) may be typed with Bangla digits or +880 and are stored as plain digits; both must be unique. A student has exactly one batch; a teacher may teach any number. New people log in with the mock demo password, as the form says.
+- 28: Phone clean-up moved to lib/phone.ts so login and the admin form share it.
