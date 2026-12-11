@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState, Loading } from "@/components/ui/feedback";
 import { PageTitle } from "@/components/ui/section";
-import { fill, formatDateTime, formatNumber, formatRelative, localize, type Dictionary, type Locale } from "@/i18n";
+import { fill, formatDateTime, formatNumber, formatRelative, localize, textLang, type Dictionary, type Locale } from "@/i18n";
 import { markAllRead, openNotification } from "@/lib/actions/notifications";
 import { getNotifications, getNow, getStreak, type NotificationView } from "@/lib/api";
 import { requireUser } from "@/lib/auth";
@@ -107,7 +107,7 @@ async function Notifications({ lang, t }: { lang: Locale; t: Dictionary }) {
                       {!n.read && <Badge tone="solid">{t.notifications.new}</Badge>}
                     </span>
                     {body && (
-                      <span className="mt-0.5 block text-sm" lang={n.kind === "announcement" ? undefined : lang}>
+                      <span className="mt-0.5 block text-sm" lang={n.kind === "announcement" ? textLang(body) : lang}>
                         {body}
                       </span>
                     )}

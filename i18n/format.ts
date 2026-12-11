@@ -2,6 +2,11 @@
 import type { LocalizedText } from "@/types";
 import type { Locale } from "./config";
 
+/** "bn" if the text has Bangla letters, else "en" — for lang="" on text typed by teachers. */
+export function textLang(text: string): Locale {
+  return /[\u0980-\u09FF]/.test(text) ? "bn" : "en";
+}
+
 /** Pick the right language from a `{ bn, en }` value coming from api.ts. */
 export function localize(text: LocalizedText, locale: Locale): string {
   return text[locale];

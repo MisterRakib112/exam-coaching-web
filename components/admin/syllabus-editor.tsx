@@ -107,7 +107,11 @@ function ItemRow({
         <span className="min-w-0 flex-1 py-2">
           {prefix && <span className="mr-1 tabular-nums">{prefix}</span>}
           {shown}
-          {name.bn !== name.en && <span className="block text-xs text-ink/70">{lang === "bn" ? name.en : name.bn}</span>}
+          {name.bn !== name.en && (
+            <span className="block text-xs text-ink/70" lang={lang === "bn" ? "en" : "bn"}>
+              {lang === "bn" ? name.en : name.bn}
+            </span>
+          )}
         </span>
         {children}
         <button type="button" className={icon} aria-label={fill(labels.renameItem, { name: shown })} onClick={() => setEditing((v) => !v)}>

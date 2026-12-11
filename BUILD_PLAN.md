@@ -156,7 +156,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
   home.
 - [x] **32 · Installable app (PWA)**: web manifest, app icons, theme colour,
   and an offline page that says what still works.
-- [ ] **33 · Final check**: visit every page at 360px and at desktop width,
+- [x] **33 · Final check**: visit every page at 360px and at desktop width,
   in both languages, as all three roles; fix layout, contrast and focus
   problems; make sure every button label matches what happens.
 - [ ] **34 · Build report**: write `BUILD_REPORT.md` with a list of every
@@ -249,3 +249,6 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 32: PWA: app/manifest.ts (Bangla name, start /bn, standalone, teal theme #0F5E63, paper background), icons made by scripts/make-icons.mjs with no extra packages (a teal square with a merit-list card and one yellow row), including a maskable icon, apple-icon and favicon.
 - 32: Offline: public/sw.js caches public/offline.html and shows it when a page cannot load. The offline page is in both languages and says what still works (answers in an already-open exam stay saved on the device) and what needs internet. Inside the app, a "You are offline" banner (online/offline events) says the same.
 - 32: The service worker could not be registered inside the desktop app's built-in browser pane, which reports a fetch error even though /sw.js is served correctly (200, JavaScript). It should be checked once in a normal browser such as Chrome. The manifest, icons, offline page and banner were checked.
+- 33: Final check method: a browser script loaded every page (17 student, 11 teacher, 8 admin, login) in a hidden frame at 360px and 1280px, in /bn and /en (156 page checks). It looked for sideways overflow, more than one visible primary button, tap targets under 44px, and English words left on Bangla pages. Logged in as each role. No overflow, double primaries or small targets were found.
+- 33: Fixes from the check: the results/admin line chart is capped at max-w-xl so it is not oversized on desktop; the big "404" number went from 40% to 60% ink (it was below 3:1); teacher-written text (announcements) and the syllabus's second-language names now carry lang="bn"/"en"; a "Skip to main content" link (first Tab press) jumps past the header and sidebar.
+- 33: Contrast was measured for every colour pair used: all text pairs are 4.5:1 or more (white on teal 7.5, ink on yellow 12.4, red timer on paper 4.6); decorative 60% icons are 4.2:1, above the 3:1 needed for non-text. Keyboard focus shows a 2px teal outline. Button labels match their actions (Start exam starts, Go to exam opens the exam page, See result, Save, Publish exam…).

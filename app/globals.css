@@ -32,3 +32,8 @@ body {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
+
+/* The skip link's target gets focus but needs no outline box around the whole page. */
+main:focus:not(:focus-visible) {
+  outline: none;
+}

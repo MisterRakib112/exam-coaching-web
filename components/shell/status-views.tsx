@@ -16,7 +16,7 @@ export function NotFoundView() {
   const { lang, t } = useLocaleDictionary();
   return (
     <div className="py-6">
-      <p aria-hidden className="text-5xl font-semibold tabular-nums text-ink/40">
+      <p aria-hidden className="text-5xl font-semibold tabular-nums text-ink/60">
         {t.notFound.code}
       </p>
       <EmptyState

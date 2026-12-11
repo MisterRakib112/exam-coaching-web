@@ -49,7 +49,7 @@ export function LineChart({
   const shown = active ?? null;
 
   return (
-    <figure className="relative">
+    <figure className="relative max-w-xl">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="block h-auto w-full overflow-visible"

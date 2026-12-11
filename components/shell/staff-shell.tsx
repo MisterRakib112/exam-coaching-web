@@ -69,7 +69,7 @@ export function StaffShell({
             </MobileDrawer>
           }
         />
-        <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">{children}</main>
+        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">{children}</main>
       </div>
     </div>
   );

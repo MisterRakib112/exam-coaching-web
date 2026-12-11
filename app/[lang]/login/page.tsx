@@ -24,7 +24,7 @@ export default async function LoginPage({ params }: PageProps<"/[lang]/login">) 
   return (
     <>
       <Header lang={lang} t={t} />
-      <main className="mx-auto w-full max-w-sm flex-1 px-4 py-8">
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-sm flex-1 px-4 py-8">
         <h1 className="text-2xl font-semibold">{t.auth.title}</h1>
         <p className="mt-2">{t.auth.intro}</p>
         <LoginForm action={login.bind(null, lang)} labels={{ ...t.auth, logIn: t.actions.logIn }} />

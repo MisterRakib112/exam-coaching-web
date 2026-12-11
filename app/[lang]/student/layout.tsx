@@ -23,7 +23,7 @@ export default async function StudentLayout({ children, params }: LayoutProps<"/
           </Suspense>
         }
       />
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 pt-6 pb-[calc(5rem+env(safe-area-inset-bottom))]">
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-2xl flex-1 px-4 pt-6 pb-[calc(5rem+env(safe-area-inset-bottom))]">
         {children}
       </main>
       <TabBar label={t.nav.main} items={navItems("student", lang, t)} />

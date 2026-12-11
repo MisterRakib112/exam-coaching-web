@@ -26,7 +26,7 @@ export default function GlobalNotFound() {
           <div className="flex h-14 items-center px-4 font-exam text-lg">{bn.app.name}</div>
         </header>
         <main className="mx-auto w-full max-w-xl flex-1 px-4 py-10">
-          <p className="text-5xl font-semibold tabular-nums text-ink/40" aria-hidden>
+          <p className="text-5xl font-semibold tabular-nums text-ink/60" aria-hidden>
             404
           </p>
           <section className="mt-4 border-t-2 border-ink pt-4" lang="bn">

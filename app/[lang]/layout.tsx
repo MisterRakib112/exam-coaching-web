@@ -56,6 +56,12 @@ export default async function RootLayout({
       className={`${notoSansBengali.variable} ${tiroBangla.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        <a
+          href="#main"
+          className="sr-only z-50 bg-primary px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        >
+          {t.common.skipToMain}
+        </a>
         <OfflineSupport title={t.common.offlineTitle} message={t.common.offlineMessage} />
         <ToastProvider>{children}</ToastProvider>
       </body>
