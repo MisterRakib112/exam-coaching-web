@@ -145,7 +145,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
   two exams in a row, or marks falling across three exams).
 - [x] **28 · People** `/admin/people`: students and teachers with search;
   add and edit forms.
-- [ ] **29 · Batches** `/admin/batches`: create a batch (name, level,
+- [x] **29 · Batches** `/admin/batches`: create a batch (name, level,
   medium, year), enrol students, assign teachers.
 - [ ] **30 · Syllabus** `/admin/syllabus`: subject, chapter and topic tree
   with add, rename and reorder.
@@ -240,3 +240,5 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 28: People has Students and Teachers tabs sharing one search box, which matches both names, roll and phone (in either digit script). Rows open the edit form. Add person is the primary button.
 - 28: Person form: role is chosen only when adding (not changed later). Phone (and roll) may be typed with Bangla digits or +880 and are stored as plain digits; both must be unique. A student has exactly one batch; a teacher may teach any number. New people log in with the mock demo password, as the form says.
 - 28: Phone clean-up moved to lib/phone.ts so login and the admin form share it.
+- 29: Create batch asks for names, level (SSC/HSC), medium, exam year and the level's subjects, then opens the new batch's page. Medium is chosen once at creation, because existing exam papers depend on it.
+- 29: On a batch's page the admin ticks teachers and students and presses Save members. A student belongs to one batch, so ticking moves them from their old batch (the row says which), and unticking leaves them with no batch. Teachers can be in many batches. Count lines read "Students: 30 · Teachers: 2" so they work for any number.
