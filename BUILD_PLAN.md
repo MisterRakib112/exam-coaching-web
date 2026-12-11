@@ -152,7 +152,7 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 
 ## Part E: finish
 
-- [ ] **31 · Not-found and error pages** in both languages, with a way back
+- [x] **31 · Not-found and error pages** in both languages, with a way back
   home.
 - [ ] **32 · Installable app (PWA)**: web manifest, app icons, theme colour,
   and an offline page that says what still works.
@@ -244,3 +244,5 @@ All routes below sit under `/[lang]` (`/bn/...` or `/en/...`).
 - 29: On a batch's page the admin ticks teachers and students and presses Save members. A student belongs to one batch, so ticking moves them from their old batch (the row says which), and unticking leaves them with no batch. Teachers can be in many batches. Count lines read "Students: 30 · Teachers: 2" so they work for any number.
 - 30: The syllabus is one tree page: each subject is a fold-out section (all open when there are 2 or fewer). Chapters (numbered in book order) and topics have Rename and Move up/down buttons of 44px; "Add topic", "Add chapter" and "Add subject" open small two-language name forms. Every change saves at once with a toast.
 - 30: Moving a chapter swaps its book number with its neighbour; moving a topic swaps it with its neighbour in the list. Both names are shown (the other language under the current one) so admins can check translations. Deleting is left out on purpose: questions, exams and answers point to topics.
+- 31: URLs that match no route get app/global-not-found.tsx (experimental.globalNotFound is on, because our root layout is app/[lang]). It cannot know the intended language, so it shows Bangla and English together, each with its own Go to home link.
+- 31: Errors and notFound() inside the student, teacher and admin areas use error.tsx / not-found.tsx files in each role folder, so the header, bell and tab bar or sidebar stay on screen. Error pages offer Try again (retry) and Go to home. /bn or /en then sends each person to their own home. Tested with a temporary page that throws, removed before committing.

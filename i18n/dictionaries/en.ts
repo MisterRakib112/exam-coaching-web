@@ -766,6 +766,11 @@ export const en = {
     noChapters: "No chapters yet. Add the first one below.",
     noTopics: "No topics yet.",
   },
+  notFound: {
+    title: "Page not found",
+    message: "This page does not exist, or it has moved. Check the address, or go back to your home page.",
+    code: "404",
+  },
 };
 
 type Widen<T> = { [K in keyof T]: T[K] extends string ? string : Widen<T[K]> };

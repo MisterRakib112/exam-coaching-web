@@ -1,34 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
-import { Button, ButtonLink } from "@/components/ui/button";
-import { ErrorState } from "@/components/ui/feedback";
-import { useLocaleDictionary } from "@/i18n/client";
+import { ErrorView } from "@/components/shell/status-views";
 
-/** Error state for every page under /[lang]: what happened and two ways out. */
-export default function LangError({ error, retry }: { error: unknown; retry: () => void }) {
-  const { lang, t } = useLocaleDictionary();
-
-  useEffect(() => {
-    console.error(error);
-  }, [error]);
-
+/** Fallback error page for anything under /[lang] outside the role layouts (e.g. login). */
+export default function LangError(props: { error: unknown; retry: () => void }) {
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
-      <ErrorState
-        title={t.common.errorTitle}
-        message={t.common.errorMessage}
-        action={
-          <>
-            <Button variant="primary" onClick={() => retry()}>
-              {t.common.tryAgain}
-            </Button>
-            <ButtonLink href={`/${lang}`} variant="secondary">
-              {t.common.goHome}
-            </ButtonLink>
-          </>
-        }
-      />
+    <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-6">
+      <ErrorView {...props} />
     </main>
   );
 }
